@@ -1,75 +1,100 @@
-import { ArrowUpRight, Clock, MapPin, Phone, Scissors } from 'lucide-react';
+import { ArrowRight, Lock, Scissors } from 'lucide-react';
 
-const MAP_QUERY = encodeURIComponent('Av. Presidente Masaryk 418, Polanco, Ciudad de México');
-const GOOGLE_MAPS_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
-const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
+interface FooterProps {
+  onOpenBooking: () => void;
+  onOpenAdmin: () => void;
+}
 
-export function Footer() {
+const EXPLORE_LINKS = [
+  { href: '#inicio', label: 'Inicio' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#barberos', label: 'Master Barbers' },
+  { href: '#paquetes', label: 'Rituales' },
+  { href: '#servicios', label: 'Carta de Servicios' },
+  { href: '#galeria', label: 'Galería Lookbook' },
+  { href: '#reservar', label: 'Agenda en Vivo' },
+  { href: '#resenas', label: 'Reseñas' },
+  { href: '#ubicacion', label: 'Ubicación' },
+];
+
+export function Footer({ onOpenBooking, onOpenAdmin }: FooterProps) {
   return (
-    <footer
-      id="ubicacion"
-      className="relative z-10 border-t border-[#F3E9D2]/12 bg-[#07110D] px-6 pt-20 pb-12"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-12 lg:grid-cols-12">
-          {/* Brand & Contact */}
-          <div className="space-y-8 lg:col-span-5">
+    <footer className="relative z-10 overflow-hidden border-t border-[#F3E9D2]/12 bg-[#07110D] px-4 pt-20 pb-12 sm:px-8">
+      <div className="noise-bg pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto max-w-7xl">
+        {/* Top CTA Row matching Paulina Mar footer */}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#F3E9D2]/12 pb-14 lg:flex-row lg:items-center">
+          <h2 className="font-serif text-3xl font-light text-[#FAF8F5] sm:text-5xl">
+            Tu próximo ritual en AUREO{' '}
+            <span className="italic font-normal text-[#E85D3F]">te está esperando.</span>
+          </h2>
+
+          <button
+            type="button"
+            onClick={onOpenBooking}
+            className="btn-press btn-terracotta inline-flex cursor-pointer items-center gap-2.5 self-start rounded-full px-7 py-4 text-sm font-semibold text-[#FAF8F5] lg:self-auto"
+          >
+            <span>Reservar Ahora</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+
+        {/* 4-Column Middle Grid */}
+        <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E85D3F]/50 bg-[#E85D3F]/15 text-[#E85D3F]">
-                <Scissors className="h-4 w-4" aria-hidden="true" />
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border border-[#F3E9D2]/25 bg-[#13261F] text-[#E85D3F]">
+                <Scissors className="h-5 w-5" aria-hidden="true" />
               </span>
-              <span className="font-serif text-xl font-semibold tracking-[0.18em] text-[#FAF8F5]">
-                AUREO BARBER CLUB
+              <span className="font-serif text-xl font-semibold tracking-[0.16em] text-[#FAF8F5]">
+                AUREO
               </span>
             </div>
-
-            <p className="max-w-sm text-sm leading-relaxed text-[#9DB2A8]">
-              Barbería contemporánea en Polanco. Precisión artesanal, botánica masculina y rituales
-              sin prisa.
+            <p className="text-sm leading-relaxed text-[#9DB2A8]">
+              Barbería contemporánea de autor. Sastrería capilar, navaja clásica y cuidado facial en
+              Polanco.
             </p>
+          </div>
 
-            <div className="space-y-4 text-sm">
-              <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E85D3F]" aria-hidden="true" />
-                <div>
-                  <p className="font-medium text-[#FAF8F5]">
-                    Av. Presidente Masaryk 418, Polanco
-                  </p>
-                  <p className="text-xs text-[#9DB2A8]">
-                    Ciudad de México · Valet y estacionamiento exclusivo
-                  </p>
-                </div>
-              </div>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#F3E9D2] uppercase">
+              Explorar
+            </p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-xs text-[#9DB2A8]">
+              {EXPLORE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="transition-colors hover:text-[#E85D3F]">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-              <div className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E85D3F]" aria-hidden="true" />
-                <div className="space-y-0.5 text-[#9DB2A8] tabular-nums">
-                  <p>
-                    <span className="text-[#FAF8F5]">Mar – Sáb:</span> 10:00 – 21:00
-                  </p>
-                  <p>
-                    <span className="text-[#FAF8F5]">Domingos:</span> 11:00 – 16:00
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#E85D3F]" aria-hidden="true" />
-                <a
-                  href="tel:+525541208900"
-                  className="text-[#FAF8F5] transition-colors hover:text-[#E85D3F] tabular-nums"
-                >
-                  +52 55 4120 8900
-                </a>
-              </div>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#F3E9D2] uppercase">
+              Contacto
+            </p>
+            <div className="mt-4 space-y-2 text-xs leading-relaxed text-[#9DB2A8] tabular-nums">
+              <p className="text-[#FAF8F5]">+52 55 4120 8900</p>
+              <p>Av. Presidente Masaryk 418, Polanco, CDMX</p>
+              <p>Mar – Sáb: 10:00 – 21:00</p>
+              <p>Domingos: 11:00 – 16:00</p>
             </div>
+          </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#F3E9D2] uppercase">
+              Síguenos &amp; Gestión
+            </p>
+            <div className="mt-4 flex flex-wrap items-center gap-2.5">
               <a
                 href="https://instagram.com"
                 target="_blank"
                 rel="noreferrer"
-                className="group btn-press inline-flex items-center gap-2.5 rounded-full border border-[#F3E9D2]/18 bg-[#13261F] px-5 py-2.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#FAF8F5]"
+                aria-label="Instagram"
+                className="btn-press flex h-10 w-10 items-center justify-center rounded-full border border-[#F3E9D2]/18 bg-[#13261F] text-[#F3E9D2] hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#FAF8F5]"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -85,53 +110,33 @@ export function Footer() {
                   <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                   <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                 </svg>
-                <span>@aureobarberclub</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
               </a>
 
-              <a
-                href={GOOGLE_MAPS_LINK}
-                target="_blank"
-                rel="noreferrer"
-                className="group btn-press inline-flex items-center gap-2 rounded-full border border-[#F3E9D2]/18 bg-[#0B1914] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] hover:border-[#E85D3F] hover:text-[#E85D3F]"
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F3E9D2]/18 bg-[#13261F] px-4 py-2 text-xs font-medium text-[#F3E9D2] hover:border-[#E85D3F]"
               >
-                <MapPin className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-                <span>Abrir en Google Maps</span>
-                <ArrowUpRight
-                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                />
-              </a>
-            </div>
-          </div>
-
-          {/* Real Interactive Google Maps Embed */}
-          <div className="lg:col-span-7">
-            <div className="relative h-80 w-full overflow-hidden rounded-3xl border border-[#F3E9D2]/15 bg-[#13261F] shadow-2xl sm:h-96">
-              <iframe
-                title="Ubicación real de AUREO Barber Club en Google Maps"
-                src={GOOGLE_MAPS_EMBED}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 brightness-90 contrast-105 saturate-85"
-                allowFullScreen
-              />
-
-              <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl border border-[#F3E9D2]/20 bg-[#0B1914]/90 px-4 py-2.5 shadow-lg backdrop-blur-md">
-                <p className="font-serif text-sm font-semibold text-[#FAF8F5]">AUREO BARBER CLUB</p>
-                <p className="text-xs text-[#E85D3F]">Av. Presidente Masaryk 418 · Polanco</p>
-              </div>
+                <Lock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                <span>Acceso personal</span>
+              </button>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-[#F3E9D2]/10 pt-8 text-xs text-[#9DB2A8] sm:flex-row">
+        {/* Legal bottom bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#F3E9D2]/10 pt-8 text-xs text-[#9DB2A8] sm:flex-row">
           <p>© {new Date().getFullYear()} AUREO BARBER CLUB. Todos los derechos reservados.</p>
-          <p>Terracota &amp; Esmeralda Moderno · Sastrería Capilar</p>
+          <p>Terracota &amp; Esmeralda Moderno · Polanco, CDMX</p>
         </div>
+
+        {/* Oversized subtle brand watermark inspired by Paulina Mar */}
+        <p
+          aria-hidden="true"
+          className="pointer-events-none mt-8 text-center font-serif text-[4.5rem] leading-none font-semibold tracking-[0.18em] text-[#F3E9D2]/[0.035] select-none sm:text-[9rem]"
+        >
+          AUREO
+        </p>
       </div>
     </footer>
   );

@@ -16,12 +16,32 @@ export interface BarberItem {
   id: string;
   name: string;
   role: string;
+  badgeLabel: string;
   specialty: string;
   experience: string;
   availability: string;
   nextSlot: string;
   bio: string;
+  tags: string[];
   image: string;
+  gallery: string[];
+}
+
+export interface PackageItem {
+  id: string;
+  tag: string;
+  serviceId: string;
+  title: string;
+  subtitle: string;
+  price: number;
+  duration: string;
+  image: string;
+  pills: { label: string; tone: 'emerald' | 'terracotta' | 'sand' }[];
+  details: {
+    incluye: string[];
+    preparacion: string[];
+    idealPara: string;
+  };
 }
 
 export interface LookbookItem {
@@ -50,6 +70,34 @@ export const MARQUEE_ITEMS = [
   'ESTILO URBANO',
   'VAPOR DE OZONO',
   'ACEITES BOTÁNICOS',
+];
+
+export const AMENITIES = [
+  {
+    id: 'diagnostico',
+    title: 'Diagnóstico Capilar',
+    description: 'Evaluamos tu tipo de cabello, remolinos y estructura facial antes de empezar.',
+  },
+  {
+    id: 'toalla',
+    title: 'Toalla Caliente',
+    description: 'Compresas de algodón con aroma a eucalipto para abrir poros y relajar.',
+  },
+  {
+    id: 'ozono',
+    title: 'Vapor de Ozono',
+    description: 'Hidratación profunda que suaviza el vello facial y purifica la piel.',
+  },
+  {
+    id: 'bebida',
+    title: 'Bebida de Cortesía',
+    description: 'Espresso recién molido, té matcha frío o destilado artesanal en tu turno.',
+  },
+  {
+    id: 'botanica',
+    title: 'Acabado Botánico',
+    description: 'Ceras mate, aceites de cedro y tónicos calmantes sin parabenos ni alcohol.',
+  },
 ];
 
 export const SERVICES: ServiceItem[] = [
@@ -131,42 +179,166 @@ export const SERVICE_TABS: { id: 'todos' | ServiceCategory; label: string }[] = 
   { id: 'vip', label: 'Experiencias VIP' },
 ];
 
+export const PACKAGES: PackageItem[] = [
+  {
+    id: 'pkg-1',
+    tag: 'RITUAL 01',
+    serviceId: 'corte-signature',
+    title: 'Corte Signature',
+    subtitle: 'Sastrería capilar clásica y contemporánea con lavado y styling mate.',
+    price: 25,
+    duration: '45 min',
+    image:
+      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
+    pills: [
+      { label: '45 minutos', tone: 'emerald' },
+      { label: 'Más pedido', tone: 'terracotta' },
+    ],
+    details: {
+      incluye: [
+        'Asesoría de forma craneal y estilo',
+        'Corte completo a tijera japonesa y máquina',
+        'Lavado con shampoo de menta y romero',
+        'Peinado con cera mate o pomada soluble',
+      ],
+      preparacion: ['Asistir con cabello seco o ligeramente húmedo', 'Bebida de cortesía incluida'],
+      idealPara: 'Quienes buscan un corte versátil que envejezca bien semana tras semana.',
+    },
+  },
+  {
+    id: 'pkg-2',
+    tag: 'RITUAL 02',
+    serviceId: 'skin-fade',
+    title: 'Skin Fade Urbano',
+    subtitle: 'Degradado milimétrico a navaja con textura superior limpia.',
+    price: 22,
+    duration: '40 min',
+    image:
+      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
+    pills: [
+      { label: '40 minutos', tone: 'emerald' },
+      { label: 'Alta precisión', tone: 'sand' },
+    ],
+    details: {
+      incluye: [
+        'Fade bajo, medio o alto con shaver de precisión',
+        'Texturizado de corona a tijera dentada',
+        'Perfilado limpio en patillas y nuca',
+        'Polvo texturizante o arcilla mate',
+      ],
+      preparacion: ['Ideal renovar cada 12–15 días para mantener el contraste'],
+      idealPara: 'Estilos modernos, crops texturizados y degradados de alto contraste.',
+    },
+  },
+  {
+    id: 'pkg-3',
+    tag: 'RITUAL 03',
+    serviceId: 'corte-barba-ritual',
+    title: 'Corte & Barba Ritual',
+    subtitle: 'Nuestro combo insignia con doble toalla caliente y perfilado a navaja.',
+    price: 40,
+    duration: '75 min',
+    image:
+      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
+    pills: [
+      { label: '75 minutos', tone: 'emerald' },
+      { label: 'Favorito del club', tone: 'terracotta' },
+    ],
+    details: {
+      incluye: [
+        'Corte Signature o Skin Fade completo',
+        'Diseño geométrico de barba según mandíbula',
+        'Doble toalla caliente con aceite de eucalipto',
+        'Bálsamo hidratante de sándalo y cedro',
+      ],
+      preparacion: ['Incluye espresso, té frío o agua mineral'],
+      idealPara: 'Mantener armonía perfecta entre cabello y barba en una sola sesión.',
+    },
+  },
+  {
+    id: 'pkg-4',
+    tag: 'RITUAL 04',
+    serviceId: 'ritual-aureo-completo',
+    title: 'Ritual Aureo VIP',
+    subtitle: 'La experiencia total: corte, barba, vapor de ozono y exfoliación facial.',
+    price: 55,
+    duration: '90 min',
+    image:
+      'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85',
+    pills: [
+      { label: '90 minutos', tone: 'emerald' },
+      { label: 'Experiencia VIP', tone: 'terracotta' },
+    ],
+    details: {
+      incluye: [
+        'Corte de autor + diseño integral de barba',
+        'Sesión de vapor de ozono y exfoliación facial',
+        'Mascarilla purificante de carbón activado',
+        'Masaje craneal relajante y bebida de cortesía',
+      ],
+      preparacion: ['Recomendamos reservar con anticipación los fines de semana'],
+      idealPara: 'Ocasiones especiales, eventos o desconexión total de fin de semana.',
+    },
+  },
+];
+
 export const BARBERS: BarberItem[] = [
   {
     id: 'mateo-vargas',
     name: 'Mateo Vargas',
     role: 'Director Creativo',
+    badgeLabel: '12 AÑOS · DIRECTOR',
     specialty: 'Sastrería capilar, cortes clásicos y asesoría de imagen',
     experience: '12 años de experiencia',
     availability: '2 turnos hoy',
     nextSlot: '16:30',
     bio: 'Formado entre Madrid y Ciudad de México, lidera la dirección técnica de AUREO buscando caída natural y elegancia sin esfuerzo.',
+    tags: ['Tijera Clásica', 'Asesoría Facial', 'Executive Cut', 'Editorial'],
     image:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85',
+    ],
   },
   {
     id: 'julian-rossi',
     name: 'Julián Rossi',
     role: 'Especialista en Navaja & Clásicos',
+    badgeLabel: '9 AÑOS · NAVAJA LIBRE',
     specialty: 'Afeitado tradicional, toalla caliente y perfilado geométrico',
     experience: '9 años de experiencia',
     availability: '3 turnos hoy',
     nextSlot: '15:00',
     bio: 'Maestro del ritual clásico a navaja libre, compresas herbales y recuperación dérmica para barbas densas.',
+    tags: ['Navaja Libre', 'Toalla Caliente', 'Vapor Ozono', 'Barba Larga'],
     image:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=85',
+    ],
   },
   {
     id: 'dante-morales',
     name: 'Dante Morales',
     role: 'Experto en Fades & Texturas',
+    badgeLabel: '7 AÑOS · SKIN FADE',
     specialty: 'Skin fades de precisión, crops texturizados y estilos urbanos',
     experience: '7 años de experiencia',
     availability: '4 turnos hoy',
     nextSlot: '12:30',
-    bio: 'Precisión milimétrica en degradados limpios, volúmenes contemporáneos y acabados naturales que perduran.',
+    bio: 'Precisión milimétrica en degradados limpios, volúmenes modernos y acabados naturales que perduran.',
+    tags: ['Skin Fade', 'Textured Crop', 'Taper', 'Contornos'],
     image:
       'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
+      'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85',
+    ],
   },
 ];
 
@@ -216,9 +388,19 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     title: 'El Salón del Club',
     styleTag: 'Atmósfera',
     caption: 'Madera cálida, iluminación íntima y una pausa real en tu semana.',
-    barber: 'Distrito Norte',
+    barber: 'Polanco',
     image:
       'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1200&q=85',
+    span: 'wide',
+  },
+  {
+    id: 'look-6',
+    title: 'Estación Privada',
+    styleTag: 'Club Privado',
+    caption: 'Sillones de cuero y luz pensada para distinguir cada detalle.',
+    barber: 'AUREO Club',
+    image:
+      'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=85',
     span: 'wide',
   },
 ];
