@@ -1,16 +1,16 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #0A0A0A;
-  --color-charcoal: #141414;
-  --color-surface: #1C1C1E;
-  --color-gold: #C6A87C;
-  --color-gold-light: #D9C09A;
-  --color-bone: #F5F5F7;
-  --color-stone: #8E8E93;
+  --color-forest: #0B1914;
+  --color-moss: #13261F;
+  --color-terracotta: #E85D3F;
+  --color-terracotta-bright: #F47458;
+  --color-sand: #F3E9D2;
+  --color-bone: #FAF8F5;
+  --color-sage: #9DB2A8;
 
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Fraunces", Georgia, serif;
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 :root {
@@ -23,44 +23,42 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
-  background-color: #0A0A0A;
-  color: #F5F5F7;
+  background-color: #0B1914;
+  color: #FAF8F5;
   font-family: var(--font-sans);
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #F5F5F7;
+  background-color: #0B1914;
+  color: #FAF8F5;
   overflow-x: hidden;
-  caret-color: #C6A87C;
+  caret-color: #E85D3F;
 }
 
-/* Custom editorial scrollbar */
+/* Custom scrollbar themed to Terracotta & Forest */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: #0B1914;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #2C2C2E;
+  background: #1F3B30;
   border-radius: 9999px;
-  border: 2px solid #0A0A0A;
+  border: 2px solid #0B1914;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #C6A87C;
+  background: #E85D3F;
 }
 
-/* Accessible focus ring themed to palette */
 :focus-visible {
-  outline: 2px solid #C6A87C;
+  outline: 2px solid #E85D3F;
   outline-offset: 3px;
 }
 
-/* Native-feeling touch targets */
 button,
 a,
 [role="button"] {
@@ -72,21 +70,21 @@ button,
   user-select: none;
 }
 
-/* Press feedback on interactive buttons */
+/* Tactile press feedback */
 .btn-press {
   transition:
     transform 130ms var(--ease-out),
-    background-color 180ms ease,
-    border-color 180ms ease,
-    color 180ms ease,
-    opacity 180ms ease;
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms ease,
+    color 200ms ease;
 }
 
 .btn-press:active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
-/* Prevent iOS zoom on inputs */
+/* Prevent iOS zoom on coarse pointer inputs */
 @media (pointer: coarse) {
   input,
   textarea,
@@ -95,29 +93,46 @@ button,
   }
 }
 
-/* Subtle editorial film grain overlay */
-.grain-overlay {
-  background-image: radial-gradient(rgba(245, 245, 247, 0.035) 1px, transparent 0);
-  background-size: 24px 24px;
+/* Subtle organic noise texture */
+.noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Gated hover effects for fine pointer devices */
-@media (hover: hover) and (pointer: fine) {
-  .card-hover-lift {
-    transition:
-      transform 280ms var(--ease-out),
-      border-color 280ms ease;
+/* Infinite marquee running purely on compositor (60fps) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
 
-  .card-hover-lift:hover {
-    transform: translateY(-4px);
-    border-color: rgba(198, 168, 124, 0.35);
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Gated fine-pointer hover glow */
+@media (hover: hover) and (pointer: fine) {
+  .terracotta-glow:hover {
+    box-shadow: 0 14px 36px rgba(232, 93, 63, 0.34);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
   }
 
   *,

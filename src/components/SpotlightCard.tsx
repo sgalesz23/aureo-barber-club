@@ -6,8 +6,8 @@ interface SpotlightCardProps {
 }
 
 /**
- * Surface card with a hardware-friendly radial gold spotlight that tracks
- * pointer coordinates via direct DOM style mutation (zero React re-renders).
+ * Glassmorphic moss surface card (#13261F) with subtle warm sand border and
+ * pointer-following terracotta glow updated directly on the DOM node.
  */
 export function SpotlightCard({ children, className = '' }: SpotlightCardProps) {
   const glowRef = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     glowRef.current.style.opacity = '1';
-    glowRef.current.style.background = `radial-gradient(420px circle at ${x}px ${y}px, rgba(198, 168, 124, 0.14), transparent 60%)`;
+    glowRef.current.style.background = `radial-gradient(440px circle at ${x}px ${y}px, rgba(232, 93, 63, 0.16), rgba(243, 233, 210, 0.06) 45%, transparent 70%)`;
   };
 
   const handlePointerLeave = () => {
@@ -30,7 +30,7 @@ export function SpotlightCard({ children, className = '' }: SpotlightCardProps) 
     <div
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`relative overflow-hidden rounded-2xl border border-white/8 bg-[#1C1C1E] ${className}`}
+      className={`relative overflow-hidden rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/80 backdrop-blur-xl transition-colors duration-300 hover:border-[#E85D3F]/40 ${className}`}
     >
       <div
         ref={glowRef}

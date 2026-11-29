@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Menu, Scissors, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Scissors, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBooking: () => void;
@@ -24,28 +24,24 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const handleNavClick = () => {
-    setMobileOpen(false);
-  };
-
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6">
       <nav
         aria-label="Navegación principal"
         className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border px-5 py-3 transition-[background-color,border-color,box-shadow] duration-300 ${
           scrolled
-            ? 'border-white/12 bg-[#141414]/85 shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur-xl'
-            : 'border-white/8 bg-[#0A0A0A]/55 backdrop-blur-md'
+            ? 'border-[#F3E9D2]/16 bg-[#13261F]/88 shadow-[0_18px_45px_rgba(0,0,0,0.5)] backdrop-blur-xl'
+            : 'border-[#F3E9D2]/12 bg-[#0B1914]/60 backdrop-blur-md'
         }`}
       >
         <a
           href="#"
-          className="group flex items-center gap-2.5 text-[#F5F5F7] focus-visible:rounded-full"
+          className="group flex items-center gap-2.5 text-[#FAF8F5] focus-visible:rounded-full"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C6A87C]/40 bg-[#C6A87C]/10 text-[#C6A87C] transition-colors duration-200 group-hover:bg-[#C6A87C]/20">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E85D3F]/50 bg-[#E85D3F]/15 text-[#E85D3F] transition-transform duration-300 group-hover:rotate-12 group-hover:bg-[#E85D3F] group-hover:text-[#FAF8F5]">
             <Scissors className="h-4 w-4" aria-hidden="true" />
           </span>
-          <span className="font-serif text-lg font-semibold tracking-[0.22em] text-[#F5F5F7]">
+          <span className="font-serif text-lg font-semibold tracking-[0.18em] text-[#FAF8F5]">
             AUREO
           </span>
         </a>
@@ -55,9 +51,13 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#8E8E93] transition-colors duration-200 hover:text-[#F5F5F7]"
+              className="group relative py-1 text-sm font-medium text-[#9DB2A8] transition-colors duration-200 hover:text-[#FAF8F5]"
             >
-              {link.label}
+              <span>{link.label}</span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 bottom-0 h-[2px] origin-left scale-x-0 rounded-full bg-[#E85D3F] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-x-100"
+              />
             </a>
           ))}
         </div>
@@ -66,9 +66,13 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenBooking}
-            className="btn-press hidden cursor-pointer items-center gap-2 rounded-full bg-[#C6A87C] px-5 py-2 text-sm font-semibold text-[#0A0A0A] hover:bg-[#D9C09A] sm:inline-flex"
+            className="group btn-press terracotta-glow hidden cursor-pointer items-center gap-1.5 rounded-full bg-[#E85D3F] px-5 py-2.5 text-sm font-semibold text-[#FAF8F5] hover:bg-[#F47458] sm:inline-flex"
           >
-            Reservar Cita
+            <span>Reservar Cita</span>
+            <ArrowUpRight
+              className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </button>
 
           <button
@@ -76,7 +80,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Cerrar menú' : 'Abrir menú'}
-            className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-[#1C1C1E] text-[#F5F5F7] md:hidden"
+            className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F3E9D2]/15 bg-[#13261F] text-[#FAF8F5] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -86,19 +90,19 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            initial={{ opacity: 0, y: -8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
+            exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-            className="mx-auto mt-3 max-w-6xl rounded-2xl border border-white/10 bg-[#141414]/95 p-5 shadow-2xl backdrop-blur-xl md:hidden"
+            className="mx-auto mt-3 max-w-6xl rounded-3xl border border-[#F3E9D2]/15 bg-[#13261F]/95 p-5 shadow-2xl backdrop-blur-xl md:hidden"
           >
             <div className="flex flex-col gap-1">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={handleNavClick}
-                  className="rounded-xl px-4 py-3 text-base font-medium text-[#F5F5F7] transition-colors hover:bg-white/5 hover:text-[#C6A87C]"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-2xl px-4 py-3 text-base font-medium text-[#FAF8F5] transition-colors hover:bg-[#E85D3F]/15 hover:text-[#F3E9D2]"
                 >
                   {link.label}
                 </a>
@@ -110,7 +114,7 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 setMobileOpen(false);
                 onOpenBooking();
               }}
-              className="btn-press mt-4 w-full cursor-pointer rounded-full bg-[#C6A87C] px-5 py-3 text-center text-sm font-semibold text-[#0A0A0A] hover:bg-[#D9C09A]"
+              className="btn-press mt-4 w-full cursor-pointer rounded-full bg-[#E85D3F] px-5 py-3 text-center text-sm font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
             >
               Reservar Cita
             </button>

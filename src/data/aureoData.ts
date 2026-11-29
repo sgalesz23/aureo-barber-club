@@ -7,7 +7,9 @@ export interface ServiceItem {
   categoryLabel: string;
   price: number;
   duration: string;
+  badge?: string;
   description: string;
+  includes: string[];
 }
 
 export interface BarberItem {
@@ -16,6 +18,8 @@ export interface BarberItem {
   role: string;
   specialty: string;
   experience: string;
+  availability: string;
+  nextSlot: string;
   bio: string;
   image: string;
 }
@@ -23,7 +27,9 @@ export interface BarberItem {
 export interface LookbookItem {
   id: string;
   title: string;
+  styleTag: string;
   caption: string;
+  barber: string;
   image: string;
   span: 'large' | 'tall' | 'wide' | 'square';
 }
@@ -37,6 +43,15 @@ export interface ReviewItem {
   date: string;
 }
 
+export const MARQUEE_ITEMS = [
+  'CORTE SIGNATURE',
+  'RITUAL DE NAVAJA',
+  'TOALLA CALIENTE',
+  'ESTILO URBANO',
+  'VAPOR DE OZONO',
+  'ACEITES BOTÁNICOS',
+];
+
 export const SERVICES: ServiceItem[] = [
   {
     id: 'corte-signature',
@@ -45,8 +60,10 @@ export const SERVICES: ServiceItem[] = [
     categoryLabel: 'Cortes',
     price: 25,
     duration: '45 min',
+    badge: 'Más pedido',
     description:
-      'Diagnóstico capilar, corte a tijera y máquina de precisión, lavado revitalizante y styling con productos de autor.',
+      'Diagnóstico de fisonomía, corte a tijera y máquina de alta precisión, lavado botánico y styling personalizado.',
+    includes: ['Diagnóstico capilar', 'Lavado revitalizante', 'Acabado con cera mate'],
   },
   {
     id: 'skin-fade',
@@ -56,7 +73,8 @@ export const SERVICES: ServiceItem[] = [
     price: 22,
     duration: '40 min',
     description:
-      'Degradado milimétrico a navaja o shaver con transición limpia, texturizado superior y acabado mate natural.',
+      'Degradado milimétrico a navaja o shaver con transición limpia, texturizado superior y definición de contornos.',
+    includes: ['Degradado cero', 'Texturizado a tijera', 'Limpieza de nuca a navaja'],
   },
   {
     id: 'corte-barba-ritual',
@@ -65,8 +83,10 @@ export const SERVICES: ServiceItem[] = [
     categoryLabel: 'Cortes',
     price: 40,
     duration: '75 min',
+    badge: 'Favorito del club',
     description:
-      'Nuestro servicio insignia: corte personalizado combinado con perfilado de barba, toalla caliente y bálsamo hidratante.',
+      'La experiencia completa de autor: corte a medida combinado con diseño de barba, doble toalla caliente y bálsamo.',
+    includes: ['Corte completo', 'Toalla caliente aromática', 'Bálsamo de sándalo y cedro'],
   },
   {
     id: 'perfilado-navaja',
@@ -76,7 +96,8 @@ export const SERVICES: ServiceItem[] = [
     price: 18,
     duration: '30 min',
     description:
-      'Afeitado tradicional con doble compresa de toalla caliente aromática, espuma densa y loción calmante post-afeitado.',
+      'Afeitado tradicional con doble compresa de eucalipto, espuma densa batida a mano y loción calmante post-afeitado.',
+    includes: ['Compresa de eucalipto', 'Espuma artesanal', 'Tónico frío calmante'],
   },
   {
     id: 'tratamiento-barba',
@@ -86,7 +107,8 @@ export const SERVICES: ServiceItem[] = [
     price: 20,
     duration: '35 min',
     description:
-      'Nutrición profunda con aceites botánicos de cedro y bergamota, cepillado estructurante y diseño de contornos.',
+      'Hidratación profunda con aceites orgánicos de bergamota y romero, cepillado estructurante y perfilado limpio.',
+    includes: ['Aceites esenciales cálidos', 'Masaje facial relajante', 'Perfilado de contorno'],
   },
   {
     id: 'ritual-aureo-completo',
@@ -95,8 +117,10 @@ export const SERVICES: ServiceItem[] = [
     categoryLabel: 'Experiencias VIP',
     price: 55,
     duration: '90 min',
+    badge: 'Experiencia VIP',
     description:
-      'Corte, barba, exfoliación facial con vapor de ozono, mascarilla purificante y bebida de cortesía.',
+      'Corte, diseño de barba, exfoliación facial con vapor de ozono, mascarilla de carbón activo y bebida de cortesía.',
+    includes: ['Corte + Barba integral', 'Vapor de ozono & exfoliación', 'Bebida de cortesía'],
   },
 ];
 
@@ -112,9 +136,11 @@ export const BARBERS: BarberItem[] = [
     id: 'mateo-vargas',
     name: 'Mateo Vargas',
     role: 'Director Creativo',
-    specialty: 'Sastrería capilar, cortes clásicos y diseño de imagen',
+    specialty: 'Sastrería capilar, cortes clásicos y asesoría de imagen',
     experience: '12 años de experiencia',
-    bio: 'Formado en Milán y Madrid, lidera la dirección técnica de AUREO con enfoque en proporciones y caída natural.',
+    availability: '2 turnos hoy',
+    nextSlot: '16:30',
+    bio: 'Formado entre Madrid y Ciudad de México, lidera la dirección técnica de AUREO buscando caída natural y elegancia sin esfuerzo.',
     image:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
   },
@@ -124,7 +150,9 @@ export const BARBERS: BarberItem[] = [
     role: 'Especialista en Navaja & Clásicos',
     specialty: 'Afeitado tradicional, toalla caliente y perfilado geométrico',
     experience: '9 años de experiencia',
-    bio: 'Maestro del ritual clásico de navaja libre, vapor aromático y recuperación dérmica para barbas exigentes.',
+    availability: '3 turnos hoy',
+    nextSlot: '15:00',
+    bio: 'Maestro del ritual clásico a navaja libre, compresas herbales y recuperación dérmica para barbas densas.',
     image:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
   },
@@ -132,9 +160,11 @@ export const BARBERS: BarberItem[] = [
     id: 'dante-morales',
     name: 'Dante Morales',
     role: 'Experto en Fades & Texturas',
-    specialty: 'Skin fades de alto contraste, crops texturizados y freestyle',
+    specialty: 'Skin fades de precisión, crops texturizados y estilos urbanos',
     experience: '7 años de experiencia',
-    bio: 'Precisión quirúrgica en transiciones limpias, volúmenes modernos y acabados duraderos.',
+    availability: '4 turnos hoy',
+    nextSlot: '12:30',
+    bio: 'Precisión milimétrica en degradados limpios, volúmenes contemporáneos y acabados naturales que perduran.',
     image:
       'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85',
   },
@@ -143,42 +173,52 @@ export const BARBERS: BarberItem[] = [
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
     id: 'look-1',
-    title: 'Ritual de Tijera',
-    caption: 'Precisión artesanal en cada sección',
+    title: 'Sastrería a Tijera',
+    styleTag: 'Corte Signature',
+    caption: 'Textura orgánica y caída natural trabajada sección por sección.',
+    barber: 'Mateo Vargas',
     image:
-      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
     span: 'large',
   },
   {
     id: 'look-2',
-    title: 'Degradado Limpio',
-    caption: 'Transiciones suaves sin líneas visibles',
+    title: 'Degradado de Precisión',
+    styleTag: 'Skin Fade',
+    caption: 'Transición limpia sin líneas marcadas y definición superior.',
+    barber: 'Dante Morales',
     image:
-      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
     span: 'tall',
   },
   {
     id: 'look-3',
-    title: 'Herramientas Japonesas',
-    caption: 'Acero forjado y navajas equilibradas',
+    title: 'Acero & Tradición',
+    styleTag: 'Herramientas',
+    caption: 'Tijeras japonesas y navajas equilibradas para un trazo exacto.',
+    barber: 'Equipo AUREO',
     image:
-      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85',
     span: 'square',
   },
   {
     id: 'look-4',
-    title: 'Perfilado de Autor',
-    caption: 'Vapor de ozono y aceites esenciales',
+    title: 'Ritual de Navaja',
+    styleTag: 'Toalla Caliente',
+    caption: 'Vapor de eucalipto y aceites esenciales de bergamota y cedro.',
+    barber: 'Julián Rossi',
     image:
-      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=80',
+      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
     span: 'square',
   },
   {
     id: 'look-5',
-    title: 'El Salón',
-    caption: 'Luz tenue, cuero negro y calma',
+    title: 'El Salón del Club',
+    styleTag: 'Atmósfera',
+    caption: 'Madera cálida, iluminación íntima y una pausa real en tu semana.',
+    barber: 'Distrito Norte',
     image:
-      'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1200&q=80',
+      'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1200&q=85',
     span: 'wide',
   },
 ];
@@ -190,7 +230,7 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Ritual Aureo Completo',
     rating: 5,
     quote:
-      'No es solo un corte, es desconectar noventa minutos. El vapor de ozono y la atención al detalle de Mateo están a otro nivel.',
+      'No es solo un corte, es desconectar noventa minutos. El vapor de ozono y el nivel de detalle de Mateo están en otra liga.',
     date: 'Hace 4 días',
   },
   {
@@ -199,7 +239,7 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Skin Fade / Degradado',
     rating: 5,
     quote:
-      'Dante logró exactamente la textura que buscaba sin tener que explicarlo dos veces. El degradado se mantiene impecable semanas después.',
+      'Dante captó exactamente la textura que buscaba a la primera. El degradado sigue viéndose limpio dos semanas después.',
     date: 'Hace 1 semana',
   },
   {
@@ -208,8 +248,17 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Perfilado a Navaja con Toalla Caliente',
     rating: 5,
     quote:
-      'El ambiente oscuro, la música y el afeitado clásico de Julián convierten la visita en un ritual obligado cada viernes.',
+      'El ambiente verde oscuro con iluminación cálida, la música y el afeitado de Julián hacen que cada visita sea un ritual.',
     date: 'Hace 2 semanas',
+  },
+  {
+    id: 'rev-4',
+    author: 'Nicolás Ibarra',
+    service: 'Corte & Barba Ritual',
+    rating: 5,
+    quote:
+      'La puntualidad y la bebida de cortesía suman muchísimo. Sales renovado, sin prisas y con un perfilado impecable.',
+    date: 'Hace 3 semanas',
   },
 ];
 
