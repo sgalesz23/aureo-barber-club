@@ -13,32 +13,30 @@ import { LiveBookingSection } from './components/LiveBookingSection';
 import { ReviewsSection } from './components/ReviewsSection';
 import { LocationSection } from './components/LocationSection';
 import { Footer } from './components/Footer';
-import { BookingModal } from './components/BookingModal';
 import { AdminDashboard } from './components/AdminDashboard';
 import type { BarberItem, ServiceItem } from './data/aureoData';
 
 export function App() {
   const [adminView, setAdminView] = useState(false);
-  const [bookingOpen, setBookingOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState<ServiceItem | null>(null);
   const [preselectedBarber, setPreselectedBarber] = useState<BarberItem | null>(null);
+  const [selectionVersion, setSelectionVersion] = useState(0);
 
-  const openGeneralBooking = () => {
-    setPreselectedService(null);
-    setPreselectedBarber(null);
-    setBookingOpen(true);
-  };
+  const scrollToCalendar = (opts?: { service?: ServiceItem; barber?: BarberItem }) => {
+    if (opts?.service) setPreselectedService(opts.service);
+    if (opts?.barber) setPreselectedBarber(opts.barber);
+    if (opts?.service || opts?.barber) {
+      setSelectionVersion((v) => v + 1);
+    }
 
-  const openWithService = (service: ServiceItem) => {
-    setPreselectedService(service);
-    setPreselectedBarber(null);
-    setBookingOpen(true);
-  };
-
-  const openWithBarber = (barber: BarberItem) => {
-    setPreselectedService(null);
-    setPreselectedBarber(barber);
-    setBookingOpen(true);
+    if (adminView) {
+      setAdminView(false);
+      setTimeout(() => {
+        document.getElementById('reservar')?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+    } else {
+      document.getElementById('reservar')?.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
@@ -51,39 +49,42 @@ export function App() {
           {adminView ? (
             <AdminDashboard
               onBackToSite={() => setAdminView(false)}
-              onOpenNewBooking={openGeneralBooking}
+              onOpenNewBooking={() => scrollToCalendar()}
             />
           ) : (
             <>
               <Navbar
-                onOpenBooking={openGeneralBooking}
+                onOpenBooking={() => scrollToCalendar()}
                 onOpenAdmin={() => setAdminView(true)}
               />
 
               <main className="relative z-10">
-                <Hero onOpenBooking={openGeneralBooking} />
-                <ExperienceAndBarbersSection onBookBarber={openWithBarber} />
-                <PackagesSection onBookService={openWithService} />
-                <ServicesSection onBookService={openWithService} />
+                <Hero onOpenBooking={() => scrollToCalendar()} />
+                <ExperienceAndBarbersSection
+                  onBookBarber={(barber) => scrollToCalendar({ barber })}
+                />
+                <PackagesSection
+                  onBookService={(service) => scrollToCalendar({ service })}
+                />
+                <ServicesSection
+                  onBookService={(service) => scrollToCalendar({ service })}
+                />
                 <LookbookSection />
-                <LiveBookingSection />
+                <LiveBookingSection
+                  preselectedService={preselectedService}
+                  preselectedBarber={preselectedBarber}
+                  selectionVersion={selectionVersion}
+                />
                 <ReviewsSection />
                 <LocationSection />
               </main>
 
               <Footer
-                onOpenBooking={openGeneralBooking}
+                onOpenBooking={() => scrollToCalendar()}
                 onOpenAdmin={() => setAdminView(true)}
               />
             </>
           )}
-
-          <BookingModal
-            isOpen={bookingOpen}
-            onClose={() => setBookingOpen(false)}
-            initialService={preselectedService}
-            initialBarber={preselectedBarber}
-          />
         </div>
       </BookingProvider>
     </MotionConfig>

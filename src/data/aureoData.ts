@@ -455,6 +455,78 @@ export const TIME_SLOTS = [
   '20:30',
 ];
 
+export function toLocalIsoDate(d: Date): string {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function formatIsoReadable(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+  const dateObj = new Date(y, (m || 1) - 1, d || 1);
+  const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+  return `${days[dateObj.getDay()]} ${String(d).padStart(2, '0')} ${months[(m || 1) - 1]} ${y}`;
+}
+
+export interface MonthDayCell {
+  iso: string;
+  dayNum: number;
+  isPast: boolean;
+  isToday: boolean;
+}
+
+export function getMonthGrid(year: number, monthIndex: number): {
+  monthLabel: string;
+  cells: (MonthDayCell | null)[];
+} {
+  const fullMonths = [
+    'Enero',
+    'Febrero',
+    'Marzo',
+    'Abril',
+    'Mayo',
+    'Junio',
+    'Julio',
+    'Agosto',
+    'Septiembre',
+    'Octubre',
+    'Noviembre',
+    'Diciembre',
+  ];
+
+  const today = new Date();
+  const todayMidnight = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+  const todayIso = toLocalIsoDate(todayMidnight);
+
+  const firstDay = new Date(year, monthIndex, 1);
+  const totalDays = new Date(year, monthIndex + 1, 0).getDate();
+  // Convert Sunday=0..Saturday=6 into Monday-first index (0=Mon..6=Sun)
+  const startOffset = (firstDay.getDay() + 6) % 7;
+
+  const cells: (MonthDayCell | null)[] = [];
+  for (let i = 0; i < startOffset; i++) {
+    cells.push(null);
+  }
+
+  for (let day = 1; day <= totalDays; day++) {
+    const d = new Date(year, monthIndex, day);
+    const iso = toLocalIsoDate(d);
+    cells.push({
+      iso,
+      dayNum: day,
+      isPast: d < todayMidnight,
+      isToday: iso === todayIso,
+    });
+  }
+
+  return {
+    monthLabel: `${fullMonths[monthIndex]} ${year}`,
+    cells,
+  };
+}
+
 export function getUpcomingDates(
   count = 14
 ): { iso: string; dayName: string; dayNum: string; month: string; fullLabel: string }[] {
@@ -470,7 +542,7 @@ export function getUpcomingDates(
     const dayNum = String(d.getDate()).padStart(2, '0');
     const month = months[d.getMonth()];
     result.push({
-      iso: d.toISOString().split('T')[0],
+      iso: toLocalIsoDate(d),
       dayName,
       dayNum,
       month,

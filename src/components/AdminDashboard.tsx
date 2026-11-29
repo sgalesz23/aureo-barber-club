@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -17,8 +17,9 @@ import {
   User,
   XCircle,
 } from 'lucide-react';
-import { BARBERS, getUpcomingDates } from '../data/aureoData';
+import { BARBERS, formatIsoReadable, toLocalIsoDate } from '../data/aureoData';
 import { type BookingStatus, useBookingStore } from '../context/BookingContext';
+import { MonthlyCalendar } from './MonthlyCalendar';
 
 interface AdminDashboardProps {
   onBackToSite: () => void;
@@ -41,7 +42,7 @@ const STATUS_BADGE: Record<BookingStatus, { label: string; classes: string }> = 
 };
 
 export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboardProps) {
-  const dates = useMemo(() => getUpcomingDates(14), []);
+  const todayIso = toLocalIsoDate(new Date());
   const {
     bookings,
     timeSlots,
@@ -61,7 +62,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
   const [barberFilter, setBarberFilter] = useState<string>('all');
 
   // Schedule manager states
-  const [manageDate, setManageDate] = useState(dates[0].iso);
+  const [manageDate, setManageDate] = useState(todayIso);
   const [manageBarberId, setManageBarberId] = useState(BARBERS[0].id);
   const [newSlotInput, setNewSlotInput] = useState('09:30');
   const [slotFeedback, setSlotFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
@@ -74,7 +75,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
     .filter((b) => b.status !== 'cancelada')
     .reduce((acc, b) => acc + b.servicePrice, 0);
   const todayFreeTotal = BARBERS.reduce(
-    (acc, barber) => acc + getDayAvailableCount(dates[0].iso, barber.id),
+    (acc, barber) => acc + getDayAvailableCount(todayIso, barber.id),
     0
   );
 
@@ -522,28 +523,20 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                 })}
               </div>
 
-              {/* Date selector */}
-              <div className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-7">
-                {dates.slice(0, 7).map((d) => {
-                  const active = manageDate === d.iso;
-                  return (
-                    <button
-                      key={d.iso}
-                      type="button"
-                      onClick={() => setManageDate(d.iso)}
-                      className={`btn-press cursor-pointer rounded-xl border px-2 py-2 text-center transition-colors ${
-                        active
-                          ? 'border-[#F3E9D2] bg-[#F3E9D2] text-[#0B1914]'
-                          : 'border-[#F3E9D2]/12 bg-[#0B1914]/70 text-[#FAF8F5] hover:border-[#F3E9D2]/35'
-                      }`}
-                    >
-                      <span className="block text-[10px] font-medium opacity-80">{d.dayName}</span>
-                      <span className="block font-serif text-base font-semibold tabular-nums">
-                        {d.dayNum}
-                      </span>
-                    </button>
-                  );
-                })}
+              {/* Full Monthly Calendar */}
+              <div className="mt-4">
+                <div className="mb-2 flex items-center justify-between text-xs text-[#9DB2A8]">
+                  <span>Fecha seleccionada:</span>
+                  <span className="font-semibold text-[#F3E9D2]">
+                    {formatIsoReadable(manageDate)}
+                  </span>
+                </div>
+                <MonthlyCalendar
+                  selectedDate={manageDate}
+                  onSelectDate={setManageDate}
+                  barberId={manageBarberId}
+                  allowPast
+                />
               </div>
 
               {/* Slots Matrix */}

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import {
   Calendar,
@@ -8,19 +8,36 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { BARBERS, SERVICES, getUpcomingDates } from '../data/aureoData';
+import {
+  BARBERS,
+  SERVICES,
+  formatIsoReadable,
+  toLocalIsoDate,
+  type BarberItem,
+  type ServiceItem,
+} from '../data/aureoData';
 import { type BookingRecord, useBookingStore } from '../context/BookingContext';
+import { MonthlyCalendar } from './MonthlyCalendar';
+
+interface LiveBookingSectionProps {
+  preselectedService: ServiceItem | null;
+  preselectedBarber: BarberItem | null;
+  selectionVersion: number;
+}
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
-export function LiveBookingSection() {
-  const dates = useMemo(() => getUpcomingDates(14), []);
+export function LiveBookingSection({
+  preselectedService,
+  preselectedBarber,
+  selectionVersion,
+}: LiveBookingSectionProps) {
   const { timeSlots, getSlotAvailability, getDayAvailableCount, createBooking } =
     useBookingStore();
 
   const [selectedServiceId, setSelectedServiceId] = useState(SERVICES[0].id);
   const [selectedBarberId, setSelectedBarberId] = useState(BARBERS[0].id);
-  const [selectedDate, setSelectedDate] = useState(dates[0].iso);
+  const [selectedDate, setSelectedDate] = useState(() => toLocalIsoDate(new Date()));
   const [selectedTime, setSelectedTime] = useState('');
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
@@ -29,6 +46,16 @@ export function LiveBookingSection() {
   const [error, setError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState<BookingRecord | null>(null);
 
+  // Sync external CTA clicks (e.g. "Reservar con Mateo", "Reservar Corte Signature")
+  useEffect(() => {
+    if (selectionVersion === 0) return;
+    if (preselectedService) setSelectedServiceId(preselectedService.id);
+    if (preselectedBarber) setSelectedBarberId(preselectedBarber.id);
+    setConfirmedBooking(null);
+    setError('');
+  }, [selectionVersion, preselectedService, preselectedBarber]);
+
+  // Keep a valid available slot selected when date or barber changes
   useEffect(() => {
     if (
       selectedTime &&
@@ -44,12 +71,12 @@ export function LiveBookingSection() {
 
   const activeService = SERVICES.find((s) => s.id === selectedServiceId) ?? SERVICES[0];
   const activeBarber = BARBERS.find((b) => b.id === selectedBarberId) ?? BARBERS[0];
-  const activeDateObj = dates.find((d) => d.iso === selectedDate) ?? dates[0];
+  const readableDate = formatIsoReadable(selectedDate);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedTime) {
-      setError('Elige un bloque horario disponible.');
+      setError('Elige un bloque horario disponible en el calendario.');
       return;
     }
     if (!clientName.trim()) {
@@ -88,9 +115,9 @@ export function LiveBookingSection() {
   return (
     <section
       id="reservar"
-      className="relative z-10 overflow-hidden border-t border-[#F3E9D2]/12 bg-[#07120E] px-4 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 scroll-mt-20 overflow-hidden border-t border-[#F3E9D2]/12 bg-[#07120E] px-4 py-24 sm:px-8 sm:py-32"
     >
-      {/* Atmospheric low-opacity photo backdrop matching Paulina Mar #reservar */}
+      {/* Atmospheric low-opacity photo backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80"
@@ -103,22 +130,22 @@ export function LiveBookingSection() {
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Left column: Headline + 3 Trust Bullets */}
+        {/* Left column: Headline + Trust Bullets */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.55, ease: EASE_OUT }}
-          className="lg:col-span-5 lg:sticky lg:top-28"
+          className="lg:sticky lg:top-28 lg:col-span-5"
         >
           <h2 className="font-serif text-3xl leading-[1.1] font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
             Tu corte y tu horario,{' '}
-            <span className="italic font-normal text-[#E85D3F]">en una sola reserva</span>
+            <span className="italic font-normal text-[#E85D3F]">directo en el calendario</span>
           </h2>
 
           <p className="mt-5 text-base leading-relaxed text-[#9DB2A8]">
-            Consulta los bloques ocupados y libres en tiempo real, elige a tu Master Barber y
-            asegura tu silla sin esperas.
+            Navega por los meses completos, revisa qué bloques están disponibles u ocupados en
+            tiempo real y confirma tu cita desde aquí sin pasos intermedios.
           </p>
 
           <div className="mt-9 space-y-5 border-t border-[#F3E9D2]/12 pt-8">
@@ -128,10 +155,10 @@ export function LiveBookingSection() {
               </span>
               <div>
                 <h3 className="text-sm font-semibold text-[#FAF8F5]">
-                  Calendario sincronizado en vivo
+                  Calendario mensual completo
                 </h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Los bloques disponibles, ocupados y cerrados se actualizan al instante.
+                  Consulta cualquier fecha del mes actual o los próximos meses con cupos al día.
                 </p>
               </div>
             </div>
@@ -143,7 +170,7 @@ export function LiveBookingSection() {
               <div>
                 <h3 className="text-sm font-semibold text-[#FAF8F5]">Cero dobles reservas</h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Una vez confirmado tu turno, ese horario queda bloqueado exclusivamente para ti.
+                  Al confirmar tu cita, el bloque pasa automáticamente a ocupado en el calendario.
                 </p>
               </div>
             </div>
@@ -157,14 +184,14 @@ export function LiveBookingSection() {
                   Confirmación inmediata con código
                 </h3>
                 <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Recibes tu código de cita al instante y queda registrado en administración.
+                  Obtén tu código al instante y queda registrado en nuestro panel de recepción.
                 </p>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right column: Frosted 5-Step Interactive Booking Card */}
+        {/* Right column: Frosted Full Monthly Calendar & Booking Form */}
         <div className="lg:col-span-7">
           <div className="glass-panel rounded-[2rem] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:p-8">
             {confirmedBooking ? (
@@ -176,7 +203,7 @@ export function LiveBookingSection() {
                   ¡Cita reservada, {confirmedBooking.clientName}!
                 </h3>
                 <p className="mt-2 text-sm text-[#9DB2A8]">
-                  Tu bloque ya aparece como ocupado en la agenda y registrado en administración.
+                  Tu bloque horario ya quedó marcado como ocupado en el calendario.
                 </p>
 
                 <div className="mx-auto mt-6 max-w-md space-y-2.5 rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 p-5 text-left text-sm">
@@ -201,7 +228,7 @@ export function LiveBookingSection() {
                   <div className="flex justify-between">
                     <span className="text-[#9DB2A8]">Fecha y Hora</span>
                     <span className="font-medium text-[#FAF8F5] tabular-nums">
-                      {confirmedBooking.dateIso} · {confirmedBooking.timeSlot}
+                      {formatIsoReadable(confirmedBooking.dateIso)} · {confirmedBooking.timeSlot}
                     </span>
                   </div>
                 </div>
@@ -287,48 +314,20 @@ export function LiveBookingSection() {
                   </div>
                 </div>
 
-                {/* 3. Calendar Strip (14 days) */}
+                {/* 3. Full Monthly Calendar */}
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <p className="text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
-                      3 · Calendario (14 días)
+                      3 · Selecciona el día en el calendario
                     </p>
-                    <span className="text-[11px] text-[#9DB2A8]">{activeDateObj.fullLabel}</span>
+                    <span className="text-xs font-medium text-[#E85D3F]">{readableDate}</span>
                   </div>
-                  <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
-                    {dates.map((d) => {
-                      const active = selectedDate === d.iso;
-                      const free = getDayAvailableCount(d.iso, selectedBarberId);
-                      return (
-                        <button
-                          key={d.iso}
-                          type="button"
-                          onClick={() => setSelectedDate(d.iso)}
-                          className={`btn-press cursor-pointer rounded-2xl border px-1.5 py-2 text-center transition-colors ${
-                            active
-                              ? 'border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5]'
-                              : 'border-[#F3E9D2]/12 bg-[#0B1914]/60 text-[#FAF8F5] hover:border-[#F3E9D2]/35'
-                          }`}
-                        >
-                          <span className="block text-[10px] opacity-85">{d.dayName}</span>
-                          <span className="block font-serif text-base font-semibold tabular-nums">
-                            {d.dayNum}
-                          </span>
-                          <span
-                            className={`mt-0.5 inline-block rounded-full px-1.5 text-[9px] font-semibold tabular-nums ${
-                              active
-                                ? 'bg-[#0B1914]/25 text-[#FAF8F5]'
-                                : free > 0
-                                  ? 'text-[#34D399]'
-                                  : 'text-[#E85D3F]'
-                            }`}
-                          >
-                            {free > 0 ? `${free} lib` : 'Lleno'}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
+
+                  <MonthlyCalendar
+                    selectedDate={selectedDate}
+                    onSelectDate={setSelectedDate}
+                    barberId={selectedBarberId}
+                  />
                 </div>
 
                 {/* 4. Time Blocks (Available vs Occupied vs Blocked) */}
@@ -336,7 +335,7 @@ export function LiveBookingSection() {
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                     <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
                       <Clock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-                      <span>4 · Bloques de horario</span>
+                      <span>4 · Bloques de horario ({readableDate})</span>
                     </p>
                     <div className="flex items-center gap-3 text-[11px] text-[#9DB2A8]">
                       <span className="inline-flex items-center gap-1">
@@ -454,7 +453,7 @@ export function LiveBookingSection() {
                       <span className="text-[#F3E9D2] tabular-nums">${activeService.price}</span>
                     </p>
                     <p className="text-xs text-[#9DB2A8] tabular-nums">
-                      {activeBarber.name} · {activeDateObj.fullLabel}{' '}
+                      {activeBarber.name} · {readableDate}{' '}
                       {selectedTime ? `a las ${selectedTime}` : '(sin bloque libre)'}
                     </p>
                   </div>
