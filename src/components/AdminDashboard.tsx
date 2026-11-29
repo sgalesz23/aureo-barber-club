@@ -5,7 +5,10 @@ import {
   Calendar,
   Check,
   Clock,
+  Eye,
+  EyeOff,
   Lock,
+  LogOut,
   Mail,
   Phone,
   Plus,
@@ -20,6 +23,9 @@ import { BARBERS, formatIsoReadable, toLocalIsoDate } from '../data/grStudiosDat
 import { type BookingStatus, useBookingStore } from '../context/BookingContext';
 import { MonthlyCalendar } from './MonthlyCalendar';
 import { GrLogoBadge } from './GrLogoBadge';
+
+const ADMIN_PASSCODE = 'GRSTUDIO2026';
+const ADMIN_SESSION_KEY = 'gr_admin_auth_v1';
 
 interface AdminDashboardProps {
   onBackToSite: () => void;
@@ -42,6 +48,45 @@ const STATUS_BADGE: Record<BookingStatus, { label: string; classes: string }> = 
 };
 
 export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboardProps) {
+  const [authenticated, setAuthenticated] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [passwordInput, setPasswordInput] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState('');
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (passwordInput.trim() === ADMIN_PASSCODE) {
+      setAuthError('');
+      setPasswordInput('');
+      setAuthenticated(true);
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
+    } else {
+      setAuthError('Contraseña incorrecta. Verifica e intenta nuevamente.');
+    }
+  };
+
+  const handleLogout = () => {
+    setAuthenticated(false);
+    setPasswordInput('');
+    setAuthError('');
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+    } catch {
+      // ignore storage errors
+    }
+    onBackToSite();
+  };
+
   const todayIso = toLocalIsoDate(new Date());
   const {
     bookings,
@@ -103,6 +148,85 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
     setSlotFeedback({ ok: true, msg: `Bloque ${newSlotInput} añadido a la agenda.` });
   };
 
+  if (!authenticated) {
+    return (
+      <div className="relative z-10 flex min-h-screen items-center justify-center bg-[#070707] px-4 py-12">
+        <motion.div
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          className="glass-panel w-full max-w-md rounded-[2rem] border border-[#D4AF37]/30 p-7 shadow-[0_24px_80px_rgba(0,0,0,0.85)] sm:p-9"
+        >
+          <div className="flex flex-col items-center text-center">
+            <GrLogoBadge size="md" />
+            <span className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[#D4AF37]/35 bg-[#D4AF37]/12 px-3 py-1 font-mono text-[10px] font-semibold tracking-wider text-[#D4AF37] uppercase">
+              <Lock className="h-3 w-3" aria-hidden="true" />
+              Acceso restringido
+            </span>
+            <h1 className="mt-3 font-serif text-3xl font-semibold text-[#FFFFFF]">
+              Panel Administrativo
+            </h1>
+            <p className="mt-1.5 text-xs text-[#A1A1AA]">
+              Ingresa la contraseña de administración de GR Studios Barbería.
+            </p>
+          </div>
+
+          <form onSubmit={handleLogin} className="mt-7 space-y-4">
+            <div>
+              <label htmlFor="admin-password" className="mb-1.5 block text-xs text-[#A1A1AA]">
+                Contraseña
+              </label>
+              <div className="relative">
+                <input
+                  id="admin-password"
+                  type={showPassword ? 'text' : 'password'}
+                  value={passwordInput}
+                  onChange={(e) => {
+                    setPasswordInput(e.target.value);
+                    if (authError) setAuthError('');
+                  }}
+                  autoFocus
+                  placeholder="••••••••••••"
+                  className="w-full rounded-2xl border border-white/15 bg-[#070707] py-3 pr-11 pl-4 font-mono text-sm text-[#FFFFFF] placeholder:text-[#A1A1AA]/50 focus:border-[#D4AF37] focus:outline-none"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((prev) => !prev)}
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-[#A1A1AA] hover:text-[#D4AF37]"
+                >
+                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </button>
+              </div>
+            </div>
+
+            {authError && (
+              <p role="alert" className="text-xs font-medium text-[#EF4444]">
+                {authError}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="btn-press btn-gold w-full cursor-pointer rounded-full px-6 py-3.5 text-sm font-bold text-[#070707]"
+            >
+              Ingresar al Panel
+            </button>
+
+            <button
+              type="button"
+              onClick={onBackToSite}
+              className="btn-press flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-white/15 bg-transparent px-6 py-3 text-xs font-medium text-[#A1A1AA] hover:border-white/30 hover:text-[#FFFFFF]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Volver a la Web</span>
+            </button>
+          </form>
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <div className="relative z-10 min-h-screen bg-[#070707] px-4 pt-6 pb-20 sm:px-6">
       <div className="mx-auto max-w-6xl">
@@ -146,6 +270,16 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Volver a la Web</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Cerrar sesión administrativa"
+              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#EF4444]/35 bg-[#EF4444]/10 px-4 py-2.5 text-xs font-semibold text-[#EF4444] hover:bg-[#EF4444] hover:text-[#FFFFFF]"
+            >
+              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Cerrar sesión</span>
             </button>
           </div>
         </div>
