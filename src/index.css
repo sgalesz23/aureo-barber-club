@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0A0A0A;
+  --color-charcoal: #141414;
+  --color-surface: #1C1C1E;
+  --color-gold: #C6A87C;
+  --color-gold-light: #D9C09A;
+  --color-bone: #F5F5F7;
+  --color-stone: #8E8E93;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+  background-color: #0A0A0A;
+  color: #F5F5F7;
+  font-family: var(--font-sans);
+}
+
+body {
+  background-color: #0A0A0A;
+  color: #F5F5F7;
+  overflow-x: hidden;
+  caret-color: #C6A87C;
+}
+
+/* Custom editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C2E;
+  border-radius: 9999px;
+  border: 2px solid #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C6A87C;
+}
+
+/* Accessible focus ring themed to palette */
+:focus-visible {
+  outline: 2px solid #C6A87C;
+  outline-offset: 3px;
+}
+
+/* Native-feeling touch targets */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+}
+
+/* Press feedback on interactive buttons */
+.btn-press {
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* Prevent iOS zoom on inputs */
+@media (pointer: coarse) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Subtle editorial film grain overlay */
+.grain-overlay {
+  background-image: radial-gradient(rgba(245, 245, 247, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Gated hover effects for fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .card-hover-lift {
+    transition:
+      transform 280ms var(--ease-out),
+      border-color 280ms ease;
+  }
+
+  .card-hover-lift:hover {
+    transform: translateY(-4px);
+    border-color: rgba(198, 168, 124, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
