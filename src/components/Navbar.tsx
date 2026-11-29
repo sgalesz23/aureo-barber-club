@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Menu, Scissors, X } from 'lucide-react';
+import { ArrowUpRight, Menu, Scissors, ShieldCheck, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenBooking: () => void;
+  onOpenAdmin: () => void;
 }
 
 const NAV_LINKS = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#barberos', label: 'Barberos' },
+  { href: '#agenda', label: 'Agenda' },
   { href: '#galeria', label: 'Galería' },
   { href: '#ubicacion', label: 'Ubicación' },
 ];
 
-export function Navbar({ onOpenBooking }: NavbarProps) {
+export function Navbar({ onOpenBooking, onOpenAdmin }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -62,7 +64,16 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           ))}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenAdmin}
+            className="btn-press hidden cursor-pointer items-center gap-1.5 rounded-full border border-[#F3E9D2]/15 bg-[#0B1914]/65 px-3.5 py-2 text-xs font-medium text-[#F3E9D2] hover:border-[#E85D3F] hover:text-[#FAF8F5] sm:inline-flex"
+          >
+            <ShieldCheck className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+            <span>Admin</span>
+          </button>
+
           <button
             type="button"
             onClick={onOpenBooking}
@@ -108,16 +119,29 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
                 </a>
               ))}
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenBooking();
-              }}
-              className="btn-press mt-4 w-full cursor-pointer rounded-full bg-[#E85D3F] px-5 py-3 text-center text-sm font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
-            >
-              Reservar Cita
-            </button>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenAdmin();
+                }}
+                className="btn-press inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full border border-[#F3E9D2]/18 bg-[#0B1914] px-4 py-3 text-xs font-semibold text-[#F3E9D2]"
+              >
+                <ShieldCheck className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                <span>Admin</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenBooking();
+                }}
+                className="btn-press cursor-pointer rounded-full bg-[#E85D3F] px-4 py-3 text-center text-xs font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
+              >
+                Reservar Cita
+              </button>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

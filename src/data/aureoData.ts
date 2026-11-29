@@ -273,20 +273,26 @@ export const TIME_SLOTS = [
   '20:30',
 ];
 
-export function getUpcomingDates(): { iso: string; dayName: string; dayNum: string; month: string }[] {
+export function getUpcomingDates(
+  count = 14
+): { iso: string; dayName: string; dayNum: string; month: string; fullLabel: string }[] {
   const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
   const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-  const result: { iso: string; dayName: string; dayNum: string; month: string }[] = [];
+  const result: { iso: string; dayName: string; dayNum: string; month: string; fullLabel: string }[] = [];
   const base = new Date();
 
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < count; i++) {
     const d = new Date(base);
     d.setDate(base.getDate() + i);
+    const dayName = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : days[d.getDay()];
+    const dayNum = String(d.getDate()).padStart(2, '0');
+    const month = months[d.getMonth()];
     result.push({
       iso: d.toISOString().split('T')[0],
-      dayName: i === 0 ? 'Hoy' : days[d.getDay()],
-      dayNum: String(d.getDate()).padStart(2, '0'),
-      month: months[d.getMonth()],
+      dayName,
+      dayNum,
+      month,
+      fullLabel: `${dayName} ${dayNum} ${month}`,
     });
   }
 

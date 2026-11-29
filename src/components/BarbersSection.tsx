@@ -1,7 +1,8 @@
-import { useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowUpRight, Calendar, Clock, Sparkles } from 'lucide-react';
-import { BARBERS, type BarberItem } from '../data/aureoData';
+import { BARBERS, getUpcomingDates, type BarberItem } from '../data/aureoData';
+import { useBookingStore } from '../context/BookingContext';
 
 interface BarbersSectionProps {
   onBookBarber: (barber: BarberItem) => void;
@@ -18,6 +19,15 @@ function TiltBarberCard({
   index: number;
   onBook: (barber: BarberItem) => void;
 }) {
+  const { timeSlots, getSlotAvailability } = useBookingStore();
+  const todayIso = useMemo(() => getUpcomingDates(1)[0].iso, []);
+  const freeSlotsToday = timeSlots.filter(
+    (slot) => getSlotAvailability(todayIso, barber.id, slot).status === 'available'
+  );
+  const liveAvailability =
+    freeSlotsToday.length > 0 ? `${freeSlotsToday.length} turnos hoy` : 'Sin turnos hoy';
+  const nextSlot = freeSlotsToday[0] ?? 'Mañana';
+
   const cardRef = useRef<HTMLDivElement>(null);
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
@@ -67,7 +77,7 @@ function TiltBarberCard({
           {/* Live availability badge */}
           <div className="absolute top-4 right-4 flex items-center gap-1.5 rounded-full border border-[#F3E9D2]/20 bg-[#0B1914]/80 px-3 py-1.5 text-xs font-medium text-[#F3E9D2] backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E85D3F]" />
-            <span>{barber.availability}</span>
+            <span className="tabular-nums">{liveAvailability}</span>
           </div>
 
           <div className="absolute inset-x-0 bottom-0 p-6">
@@ -86,7 +96,7 @@ function TiltBarberCard({
                 </span>
                 <span className="inline-flex items-center gap-1 text-[#9DB2A8] tabular-nums">
                   <Clock className="h-3 w-3 text-[#F3E9D2]" aria-hidden="true" />
-                  Próx. {barber.nextSlot}
+                  Próx. {nextSlot}
                 </span>
               </div>
 

@@ -5,25 +5,27 @@ import {
   Calendar,
   ChevronLeft,
   Clock,
+  Lock,
   Scissors,
   Sparkles,
-  User,
   X,
 } from 'lucide-react';
 import {
   BARBERS,
   SERVICES,
-  TIME_SLOTS,
   getUpcomingDates,
   type BarberItem,
   type ServiceItem,
 } from '../data/aureoData';
+import { useBookingStore } from '../context/BookingContext';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialService: ServiceItem | null;
   initialBarber: BarberItem | null;
+  initialDateIso?: string | null;
+  initialTimeSlot?: string | null;
 }
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -44,31 +46,69 @@ export function BookingModal({
   onClose,
   initialService,
   initialBarber,
+  initialDateIso,
+  initialTimeSlot,
 }: BookingModalProps) {
-  const dates = useMemo(() => getUpcomingDates(), []);
+  const dates = useMemo(() => getUpcomingDates(14), []);
+  const { timeSlots, getSlotAvailability, getDayAvailableCount, createBooking } =
+    useBookingStore();
+
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
   const [selectedService, setSelectedService] = useState<ServiceItem>(SERVICES[0]);
-  const [selectedBarber, setSelectedBarber] = useState<BarberItem | null>(BARBERS[0]);
+  const [selectedBarber, setSelectedBarber] = useState<BarberItem>(BARBERS[0]);
   const [selectedDate, setSelectedDate] = useState(dates[0].iso);
-  const [selectedTime, setSelectedTime] = useState(TIME_SLOTS[2]);
+  const [selectedTime, setSelectedTime] = useState<string>('');
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
+  const [clientEmail, setClientEmail] = useState('');
+  const [notes, setNotes] = useState('');
   const [error, setError] = useState('');
   const [bookingCode, setBookingCode] = useState('');
 
   useEffect(() => {
     if (!isOpen) return;
-    if (initialService) {
-      setSelectedService(initialService);
-      setStep(initialBarber ? 3 : 2);
-    } else if (initialBarber) {
-      setSelectedBarber(initialBarber);
-      setStep(1);
+
+    const targetService = initialService ?? SERVICES[0];
+    const targetBarber = initialBarber ?? BARBERS[0];
+    const targetDate = initialDateIso ?? dates[0].iso;
+
+    setSelectedService(targetService);
+    setSelectedBarber(targetBarber);
+    setSelectedDate(targetDate);
+
+    if (initialTimeSlot) {
+      setSelectedTime(initialTimeSlot);
+      setStep(3);
     } else {
-      setStep(1);
+      const firstFree = timeSlots.find(
+        (slot) => getSlotAvailability(targetDate, targetBarber.id, slot).status === 'available'
+      );
+      setSelectedTime(firstFree ?? '');
+      if (initialService && initialBarber) {
+        setStep(3);
+      } else if (initialService) {
+        setStep(2);
+      } else {
+        setStep(1);
+      }
     }
     setError('');
-  }, [isOpen, initialService, initialBarber]);
+  }, [isOpen, initialService, initialBarber, initialDateIso, initialTimeSlot]);
+
+  // Keep a valid available slot selected when date or barber changes
+  useEffect(() => {
+    if (!isOpen) return;
+    if (
+      selectedTime &&
+      getSlotAvailability(selectedDate, selectedBarber.id, selectedTime).status === 'available'
+    ) {
+      return;
+    }
+    const nextFree = timeSlots.find(
+      (slot) => getSlotAvailability(selectedDate, selectedBarber.id, slot).status === 'available'
+    );
+    setSelectedTime(nextFree ?? '');
+  }, [selectedDate, selectedBarber.id, isOpen, timeSlots]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -81,16 +121,37 @@ export function BookingModal({
 
   const handleConfirm = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!selectedTime) {
+      setError('No hay un bloque horario seleccionado. Elige un horario disponible.');
+      return;
+    }
     if (!clientName.trim()) {
-      setError('Por favor ingresa tu nombre para registrar tu cita.');
+      setError('Por favor ingresa tu nombre completo.');
       return;
     }
     if (!clientPhone.trim()) {
-      setError('Por favor ingresa un teléfono o WhatsApp de contacto.');
+      setError('Por favor ingresa tu teléfono o WhatsApp.');
       return;
     }
+
+    const result = createBooking({
+      serviceId: selectedService.id,
+      barberId: selectedBarber.id,
+      dateIso: selectedDate,
+      timeSlot: selectedTime,
+      clientName,
+      clientPhone,
+      clientEmail,
+      notes,
+    });
+
+    if (!result.ok || !result.booking) {
+      setError(result.error ?? 'No se pudo completar la reserva.');
+      return;
+    }
+
     setError('');
-    setBookingCode(`AUR-${Math.floor(1000 + Math.random() * 9000)}`);
+    setBookingCode(result.booking.code);
     setStep(4);
   };
 
@@ -106,7 +167,6 @@ export function BookingModal({
           aria-labelledby="booking-modal-title"
           className="fixed inset-0 z-50 flex justify-end"
         >
-          {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -116,7 +176,6 @@ export function BookingModal({
             className="fixed inset-0 bg-[#050C09]/78 backdrop-blur-md"
           />
 
-          {/* Right Slide-Over Drawer */}
           <motion.div
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
@@ -152,7 +211,7 @@ export function BookingModal({
                           ? 'Selecciona el servicio'
                           : step === 2
                             ? 'Elige tu barbero'
-                            : 'Fecha, hora y tus datos'}
+                            : 'Calendario, bloques horarios y datos'}
                       </p>
                     )}
                   </div>
@@ -168,7 +227,6 @@ export function BookingModal({
                 </button>
               </div>
 
-              {/* Animated progress bar */}
               <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#0B1914]">
                 <motion.div
                   animate={{ scaleX: progressFraction }}
@@ -239,7 +297,8 @@ export function BookingModal({
                     className="space-y-3"
                   >
                     {BARBERS.map((barber) => {
-                      const active = selectedBarber?.id === barber.id;
+                      const active = selectedBarber.id === barber.id;
+                      const freeCount = getDayAvailableCount(selectedDate, barber.id);
                       return (
                         <button
                           key={barber.id}
@@ -265,8 +324,8 @@ export function BookingModal({
                                 {barber.name}
                               </p>
                               <p className="text-xs text-[#E85D3F]">{barber.role}</p>
-                              <p className="mt-0.5 text-[11px] text-[#9DB2A8]">
-                                {barber.availability} · Próx. {barber.nextSlot}
+                              <p className="mt-0.5 text-[11px] text-[#9DB2A8] tabular-nums">
+                                {freeCount} bloques disponibles hoy
                               </p>
                             </div>
                           </div>
@@ -274,34 +333,6 @@ export function BookingModal({
                         </button>
                       );
                     })}
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedBarber(null);
-                        setStep(3);
-                      }}
-                      className={`btn-press flex w-full cursor-pointer items-center justify-between gap-4 rounded-2xl border p-4 text-left transition-colors ${
-                        selectedBarber === null
-                          ? 'border-[#E85D3F] bg-[#E85D3F]/14'
-                          : 'border-[#F3E9D2]/12 bg-[#13261F]/70 hover:border-[#F3E9D2]/30'
-                      }`}
-                    >
-                      <div className="flex items-center gap-4">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#F3E9D2]/20 bg-[#0B1914] text-[#E85D3F]">
-                          <User className="h-6 w-6" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <p className="font-serif text-base font-medium text-[#FAF8F5]">
-                            Cualquier Master Barber disponible
-                          </p>
-                          <p className="text-xs text-[#9DB2A8]">
-                            Te asignamos el primer turno disponible
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-[#F3E9D2]" aria-hidden="true" />
-                    </button>
                   </motion.div>
                 )}
 
@@ -313,35 +344,37 @@ export function BookingModal({
                     exit={{ opacity: 0, x: -14 }}
                     transition={{ duration: 0.22, ease: EASE_OUT }}
                     onSubmit={handleConfirm}
-                    className="space-y-6"
+                    className="space-y-5"
                   >
+                    {/* Calendar Strip */}
                     <div>
-                      <p className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
+                      <p className="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
                         <Calendar className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-                        Selecciona un día
+                        Calendario ({selectedBarber.name})
                       </p>
-                      <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-                        {dates.map((d) => {
+                      <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+                        {dates.slice(0, 7).map((d) => {
                           const active = selectedDate === d.iso;
+                          const free = getDayAvailableCount(d.iso, selectedBarber.id);
                           return (
                             <button
                               key={d.iso}
                               type="button"
                               onClick={() => setSelectedDate(d.iso)}
-                              className={`btn-press cursor-pointer rounded-2xl border px-2 py-2.5 text-center transition-colors ${
+                              className={`btn-press cursor-pointer rounded-2xl border px-1.5 py-2 text-center transition-colors ${
                                 active
                                   ? 'border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5] shadow-[0_6px_18px_rgba(232,93,63,0.35)]'
                                   : 'border-[#F3E9D2]/12 bg-[#13261F]/70 text-[#FAF8F5] hover:border-[#F3E9D2]/30'
                               }`}
                             >
-                              <span className="block text-[11px] font-medium opacity-85">
+                              <span className="block text-[10px] font-medium opacity-85">
                                 {d.dayName}
                               </span>
-                              <span className="mt-0.5 block font-serif text-lg font-semibold tabular-nums">
+                              <span className="mt-0.5 block font-serif text-base font-semibold tabular-nums">
                                 {d.dayNum}
                               </span>
-                              <span className="block text-[10px] uppercase opacity-80">
-                                {d.month}
+                              <span className="block text-[9px] uppercase opacity-75">
+                                {free} lib
                               </span>
                             </button>
                           );
@@ -349,61 +382,125 @@ export function BookingModal({
                       </div>
                     </div>
 
+                    {/* Time Blocks showing Available vs Occupied/Blocked */}
                     <div>
-                      <p className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
-                        <Clock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-                        Horarios disponibles (tipo píldora)
-                      </p>
+                      <div className="mb-2.5 flex items-center justify-between gap-2">
+                        <p className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
+                          <Clock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                          Bloques de horario
+                        </p>
+                        <div className="flex items-center gap-3 text-[10px] text-[#9DB2A8]">
+                          <span className="inline-flex items-center gap-1">
+                            <span className="h-2 w-2 rounded-full bg-[#34D399]" /> Libre
+                          </span>
+                          <span className="inline-flex items-center gap-1">
+                            <span className="h-2 w-2 rounded-full bg-[#E85D3F]" /> Ocupado
+                          </span>
+                        </div>
+                      </div>
+
                       <div className="flex flex-wrap gap-2">
-                        {TIME_SLOTS.map((slot) => {
-                          const active = selectedTime === slot;
+                        {timeSlots.map((slot) => {
+                          const availability = getSlotAvailability(
+                            selectedDate,
+                            selectedBarber.id,
+                            slot
+                          );
+                          const isAvailable = availability.status === 'available';
+                          const isBooked = availability.status === 'booked';
+                          const active = selectedTime === slot && isAvailable;
+
                           return (
                             <button
                               key={slot}
                               type="button"
+                              disabled={!isAvailable}
                               onClick={() => setSelectedTime(slot)}
-                              className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-sm font-medium tabular-nums transition-colors ${
+                              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium tabular-nums transition-colors ${
                                 active
-                                  ? 'border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5] shadow-[0_6px_18px_rgba(232,93,63,0.35)]'
-                                  : 'border-[#F3E9D2]/12 bg-[#13261F]/70 text-[#FAF8F5] hover:border-[#F3E9D2]/35'
+                                  ? 'btn-press cursor-pointer border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5] shadow-[0_6px_18px_rgba(232,93,63,0.35)]'
+                                  : isAvailable
+                                    ? 'btn-press cursor-pointer border-[#F3E9D2]/15 bg-[#13261F]/70 text-[#FAF8F5] hover:border-[#34D399]/60'
+                                    : isBooked
+                                      ? 'cursor-not-allowed border-[#E85D3F]/25 bg-[#E85D3F]/10 text-[#E85D3F]/80 line-through'
+                                      : 'cursor-not-allowed border-[#F3E9D2]/8 bg-[#13261F]/35 text-[#9DB2A8]/55'
                               }`}
                             >
-                              {slot}
+                              {!isAvailable && <Lock className="h-3 w-3" aria-hidden="true" />}
+                              <span>{slot}</span>
+                              {!isAvailable && (
+                                <span className="text-[10px] no-underline">
+                                  ({isBooked ? 'Ocupado' : 'Cerrado'})
+                                </span>
+                              )}
                             </button>
                           );
                         })}
                       </div>
                     </div>
 
+                    {/* Client Fields */}
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label htmlFor="client-name" className="mb-1.5 block text-xs text-[#9DB2A8]">
-                          Nombre completo
+                        <label htmlFor="modal-client-name" className="mb-1 block text-xs text-[#9DB2A8]">
+                          Nombre completo *
                         </label>
                         <input
-                          id="client-name"
+                          id="modal-client-name"
                           type="text"
                           value={clientName}
                           onChange={(e) => setClientName(e.target.value)}
                           placeholder="Ej. Carlos Mendoza"
-                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-3 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
+                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-2.5 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
-                          htmlFor="client-phone"
-                          className="mb-1.5 block text-xs text-[#9DB2A8]"
+                          htmlFor="modal-client-phone"
+                          className="mb-1 block text-xs text-[#9DB2A8]"
                         >
-                          Teléfono / WhatsApp
+                          Teléfono / WhatsApp *
                         </label>
                         <input
-                          id="client-phone"
+                          id="modal-client-phone"
                           type="tel"
                           inputMode="tel"
                           value={clientPhone}
                           onChange={(e) => setClientPhone(e.target.value)}
                           placeholder="+52 55 0000 0000"
-                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-3 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
+                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-2.5 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="modal-client-email"
+                          className="mb-1 block text-xs text-[#9DB2A8]"
+                        >
+                          Correo electrónico (opcional)
+                        </label>
+                        <input
+                          id="modal-client-email"
+                          type="email"
+                          value={clientEmail}
+                          onChange={(e) => setClientEmail(e.target.value)}
+                          placeholder="carlos@correo.com"
+                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-2.5 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label
+                          htmlFor="modal-client-notes"
+                          className="mb-1 block text-xs text-[#9DB2A8]"
+                        >
+                          Notas / preferencias
+                        </label>
+                        <input
+                          id="modal-client-notes"
+                          type="text"
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder="Ej. Fade medio, café americano"
+                          className="w-full rounded-2xl border border-[#F3E9D2]/15 bg-[#13261F] px-4 py-2.5 text-base text-[#FAF8F5] placeholder:text-[#9DB2A8]/55 focus:border-[#E85D3F] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -424,14 +521,14 @@ export function BookingModal({
                         </span>
                       </div>
                       <p className="mt-1 text-xs text-[#9DB2A8]">
-                        {selectedBarber ? selectedBarber.name : 'Primer Barbero Disponible'} ·{' '}
-                        {formattedDate?.dayName} {formattedDate?.dayNum} {formattedDate?.month} a las{' '}
-                        {selectedTime}
+                        {selectedBarber.name} · {formattedDate?.dayName} {formattedDate?.dayNum}{' '}
+                        {formattedDate?.month} {selectedTime ? `a las ${selectedTime}` : '(sin horario)'}
                       </p>
 
                       <button
                         type="submit"
-                        className="group btn-press terracotta-glow mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E85D3F] px-6 py-3.5 text-sm font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
+                        disabled={!selectedTime}
+                        className="group btn-press terracotta-glow mt-4 flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#E85D3F] px-6 py-3.5 text-sm font-semibold text-[#FAF8F5] hover:bg-[#F47458] disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Sparkles className="h-4 w-4" aria-hidden="true" />
                         <span>Confirmar Cita</span>
@@ -448,7 +545,6 @@ export function BookingModal({
                     transition={{ duration: 0.35, ease: EASE_OUT }}
                     className="relative py-8 text-center"
                   >
-                    {/* Subtle terracotta & sand confetti burst */}
                     <div aria-hidden="true" className="pointer-events-none relative mx-auto h-0 w-0">
                       {CONFETTI_PIECES.map((piece, idx) => (
                         <motion.span
@@ -468,7 +564,6 @@ export function BookingModal({
                       ))}
                     </div>
 
-                    {/* Animated SVG Checkmark */}
                     <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-[#E85D3F]/45 bg-[#E85D3F]/15">
                       <svg
                         viewBox="0 0 36 36"
@@ -493,7 +588,7 @@ export function BookingModal({
                       ¡Nos vemos pronto, {clientName}!
                     </h3>
                     <p className="mt-2 text-sm text-[#9DB2A8]">
-                      Tu ritual en AUREO Barber Club quedó agendado.
+                      Tu bloque horario ya quedó reservado en la agenda en vivo.
                     </p>
 
                     <div className="mt-7 space-y-3 rounded-3xl border border-[#F3E9D2]/15 bg-[#13261F]/85 p-6 text-left text-sm">
@@ -509,9 +604,7 @@ export function BookingModal({
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#9DB2A8]">Master Barber</span>
-                        <span className="font-medium text-[#FAF8F5]">
-                          {selectedBarber ? selectedBarber.name : 'Primer Barbero Disponible'}
-                        </span>
+                        <span className="font-medium text-[#FAF8F5]">{selectedBarber.name}</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#9DB2A8]">Fecha y hora</span>

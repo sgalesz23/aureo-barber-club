@@ -1,5 +1,9 @@
 import { ArrowUpRight, Clock, MapPin, Phone, Scissors } from 'lucide-react';
 
+const MAP_QUERY = encodeURIComponent('Av. Presidente Masaryk 418, Polanco, Ciudad de México');
+const GOOGLE_MAPS_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
+const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
+
 export function Footer() {
   return (
     <footer
@@ -20,16 +24,20 @@ export function Footer() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-[#9DB2A8]">
-              Barbería contemporánea en el corazón del Distrito Norte. Precisión artesanal,
-              botánica masculina y rituales sin prisa.
+              Barbería contemporánea en Polanco. Precisión artesanal, botánica masculina y rituales
+              sin prisa.
             </p>
 
             <div className="space-y-4 text-sm">
               <div className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E85D3F]" aria-hidden="true" />
                 <div>
-                  <p className="font-medium text-[#FAF8F5]">Av. Principal 418, Distrito Norte</p>
-                  <p className="text-xs text-[#9DB2A8]">Valet y estacionamiento exclusivo</p>
+                  <p className="font-medium text-[#FAF8F5]">
+                    Av. Presidente Masaryk 418, Polanco
+                  </p>
+                  <p className="text-xs text-[#9DB2A8]">
+                    Ciudad de México · Valet y estacionamiento exclusivo
+                  </p>
                 </div>
               </div>
 
@@ -56,101 +64,65 @@ export function Footer() {
               </div>
             </div>
 
-            <a
-              href="https://instagram.com"
-              target="_blank"
-              rel="noreferrer"
-              className="group btn-press inline-flex items-center gap-2.5 rounded-full border border-[#F3E9D2]/18 bg-[#13261F] px-5 py-2.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#FAF8F5]"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-                aria-hidden="true"
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noreferrer"
+                className="group btn-press inline-flex items-center gap-2.5 rounded-full border border-[#F3E9D2]/18 bg-[#13261F] px-5 py-2.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#FAF8F5]"
               >
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-              <span>@aureobarberclub</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="h-4 w-4"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span>@aureobarberclub</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+
+              <a
+                href={GOOGLE_MAPS_LINK}
+                target="_blank"
+                rel="noreferrer"
+                className="group btn-press inline-flex items-center gap-2 rounded-full border border-[#F3E9D2]/18 bg-[#0B1914] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] hover:border-[#E85D3F] hover:text-[#E85D3F]"
+              >
+                <MapPin className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                <span>Abrir en Google Maps</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+            </div>
           </div>
 
-          {/* Stylized Emerald & Terracotta Architectural Map */}
+          {/* Real Interactive Google Maps Embed */}
           <div className="lg:col-span-7">
-            <div className="relative h-72 w-full overflow-hidden rounded-3xl border border-[#F3E9D2]/15 bg-[#13261F] sm:h-80">
-              <svg
-                viewBox="0 0 800 400"
-                className="h-full w-full"
-                role="img"
-                aria-label="Mapa estilizado de ubicación en Av. Principal, Distrito Norte"
-              >
-                <rect width="800" height="400" fill="#0D1E18" />
-                <g stroke="#1E3A2F" strokeWidth="1.5" fill="#13261F">
-                  <rect x="40" y="30" width="170" height="100" rx="12" />
-                  <rect x="240" y="30" width="210" height="100" rx="12" />
-                  <rect x="480" y="30" width="280" height="100" rx="12" />
-                  <rect x="40" y="160" width="170" height="120" rx="12" />
-                  <rect x="240" y="160" width="210" height="120" rx="12" />
-                  <rect x="480" y="160" width="280" height="120" rx="12" />
-                  <rect x="40" y="310" width="320" height="65" rx="12" />
-                  <rect x="390" y="310" width="370" height="65" rx="12" />
-                </g>
+            <div className="relative h-80 w-full overflow-hidden rounded-3xl border border-[#F3E9D2]/15 bg-[#13261F] shadow-2xl sm:h-96">
+              <iframe
+                title="Ubicación real de AUREO Barber Club en Google Maps"
+                src={GOOGLE_MAPS_EMBED}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full w-full border-0 brightness-90 contrast-105 saturate-85"
+                allowFullScreen
+              />
 
-                <line x1="0" y1="145" x2="800" y2="145" stroke="#224437" strokeWidth="10" />
-                <line
-                  x1="0"
-                  y1="145"
-                  x2="800"
-                  y2="145"
-                  stroke="#E85D3F"
-                  strokeOpacity="0.4"
-                  strokeWidth="1.5"
-                  strokeDasharray="6 6"
-                />
-                <line x1="465" y1="0" x2="465" y2="400" stroke="#224437" strokeWidth="8" />
-                <line x1="225" y1="0" x2="225" y2="400" stroke="#1B362C" strokeWidth="6" />
-
-                <text
-                  x="58"
-                  y="139"
-                  fill="#F3E9D2"
-                  fillOpacity="0.7"
-                  fontSize="11"
-                  fontFamily="Space Grotesk, sans-serif"
-                  letterSpacing="2"
-                >
-                  AV. PRINCIPAL · DISTRITO NORTE
-                </text>
-                <text
-                  x="478"
-                  y="65"
-                  fill="#9DB2A8"
-                  fontSize="10"
-                  fontFamily="Space Grotesk, sans-serif"
-                  letterSpacing="1.5"
-                >
-                  PASEO DE LOS ROBLES
-                </text>
-
-                <g transform="translate(465, 145)">
-                  <circle r="30" fill="#E85D3F" fillOpacity="0.16" />
-                  <circle r="15" fill="#E85D3F" fillOpacity="0.34" />
-                  <circle r="6" fill="#E85D3F" />
-                </g>
-              </svg>
-
-              <div className="absolute bottom-4 left-4 rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/90 px-4 py-2.5 backdrop-blur-md">
+              <div className="pointer-events-none absolute bottom-4 left-4 rounded-2xl border border-[#F3E9D2]/20 bg-[#0B1914]/90 px-4 py-2.5 shadow-lg backdrop-blur-md">
                 <p className="font-serif text-sm font-semibold text-[#FAF8F5]">AUREO BARBER CLUB</p>
-                <p className="text-xs text-[#E85D3F]">Av. Principal 418 · Distrito Norte</p>
+                <p className="text-xs text-[#E85D3F]">Av. Presidente Masaryk 418 · Polanco</p>
               </div>
             </div>
           </div>
