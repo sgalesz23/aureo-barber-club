@@ -11,15 +11,15 @@ import {
   Plus,
   RotateCcw,
   Search,
-  ShieldCheck,
   Trash2,
   Unlock,
   User,
   XCircle,
 } from 'lucide-react';
-import { BARBERS, formatIsoReadable, toLocalIsoDate } from '../data/aureoData';
+import { BARBERS, formatIsoReadable, toLocalIsoDate } from '../data/grStudiosData';
 import { type BookingStatus, useBookingStore } from '../context/BookingContext';
 import { MonthlyCalendar } from './MonthlyCalendar';
+import { GrLogoBadge } from './GrLogoBadge';
 
 interface AdminDashboardProps {
   onBackToSite: () => void;
@@ -29,15 +29,15 @@ interface AdminDashboardProps {
 const STATUS_BADGE: Record<BookingStatus, { label: string; classes: string }> = {
   confirmada: {
     label: 'Confirmada',
-    classes: 'border-[#34D399]/35 bg-[#34D399]/15 text-[#34D399]',
+    classes: 'border-[#10B981]/35 bg-[#10B981]/15 text-[#10B981]',
   },
   completada: {
     label: 'Completada',
-    classes: 'border-[#F3E9D2]/35 bg-[#F3E9D2]/15 text-[#F3E9D2]',
+    classes: 'border-[#00E5FF]/35 bg-[#00E5FF]/15 text-[#00E5FF]',
   },
   cancelada: {
     label: 'Cancelada',
-    classes: 'border-[#E85D3F]/35 bg-[#E85D3F]/15 text-[#E85D3F]',
+    classes: 'border-[#F43F5E]/35 bg-[#F43F5E]/15 text-[#F43F5E]',
   },
 };
 
@@ -61,14 +61,12 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
   const [statusFilter, setStatusFilter] = useState<'all' | BookingStatus>('all');
   const [barberFilter, setBarberFilter] = useState<string>('all');
 
-  // Schedule manager states
   const [manageDate, setManageDate] = useState(todayIso);
   const [manageBarberId, setManageBarberId] = useState(BARBERS[0].id);
-  const [newSlotInput, setNewSlotInput] = useState('09:30');
+  const [newSlotInput, setNewSlotInput] = useState('23:00');
   const [slotFeedback, setSlotFeedback] = useState<{ ok: boolean; msg: string } | null>(null);
   const [blockReason, setBlockReason] = useState('Pausa / Evento privado');
 
-  // Live operational stats
   const confirmedCount = bookings.filter((b) => b.status === 'confirmada').length;
   const completedCount = bookings.filter((b) => b.status === 'completada').length;
   const projectedRevenue = bookings
@@ -106,20 +104,18 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
   };
 
   return (
-    <div className="relative z-10 min-h-screen bg-[#0B1914] px-4 pt-6 pb-20 sm:px-6">
+    <div className="relative z-10 min-h-screen bg-[#05080E] px-4 pt-6 pb-20 sm:px-6">
       <div className="mx-auto max-w-6xl">
         {/* Top Admin Header */}
-        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-[#F3E9D2]/14 bg-[#13261F]/85 p-5 backdrop-blur-xl sm:flex-row sm:items-center sm:p-6">
+        <div className="flex flex-col justify-between gap-4 rounded-3xl border border-white/12 bg-[#0C121D]/90 p-5 backdrop-blur-xl sm:flex-row sm:items-center sm:p-6">
           <div className="flex items-center gap-3.5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#E85D3F]/40 bg-[#E85D3F]/15 text-[#E85D3F]">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </span>
+            <GrLogoBadge size="sm" />
             <div>
-              <h1 className="font-serif text-2xl font-semibold text-[#FAF8F5]">
-                Panel de Administración · AUREO
+              <h1 className="font-serif text-2xl font-semibold text-[#F8FAFC]">
+                Panel de Administración · GR Studios
               </h1>
-              <p className="text-xs text-[#9DB2A8]">
-                Gestión de reservas, datos de clientes y bloques horarios en tiempo real
+              <p className="text-xs text-[#94A3B8]">
+                Gestión de reservas, datos de clientes y bloques horarios (9:00 a.m. – 12:00 a.m.)
               </p>
             </div>
           </div>
@@ -128,17 +124,16 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
             <button
               type="button"
               onClick={onOpenNewBooking}
-              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#E85D3F] px-4 py-2.5 text-xs font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
+              className="btn-press btn-cyber inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold text-[#05080E]"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Nueva Reserva</span>
+              <span>Ir a Reservar</span>
             </button>
 
             <button
               type="button"
               onClick={resetDemoData}
-              title="Restaurar datos de ejemplo"
-              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F3E9D2]/15 bg-[#0B1914]/70 px-4 py-2.5 text-xs font-medium text-[#9DB2A8] hover:border-[#F3E9D2]/40 hover:text-[#FAF8F5]"
+              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/15 bg-[#05080E]/80 px-4 py-2.5 text-xs font-medium text-[#94A3B8] hover:border-white/35 hover:text-[#F8FAFC]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Restaurar Demo</span>
@@ -147,7 +142,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
             <button
               type="button"
               onClick={onBackToSite}
-              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F3E9D2]/20 bg-[#0B1914] px-4 py-2.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F]"
+              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#00E5FF]/35 bg-[#05080E] px-4 py-2.5 text-xs font-semibold text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#05080E]"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Volver a la Web</span>
@@ -155,40 +150,40 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
           </div>
         </div>
 
-        {/* KPI Summary Row */}
+        {/* KPI Summary */}
         <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/70 p-5">
-            <p className="text-xs text-[#9DB2A8]">Citas Confirmadas</p>
-            <p className="mt-2 font-serif text-3xl font-semibold text-[#FAF8F5] tabular-nums">
+          <div className="rounded-2xl border border-white/10 bg-[#0C121D]/80 p-5">
+            <p className="text-xs text-[#94A3B8]">Citas Confirmadas</p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#F8FAFC] tabular-nums">
               {confirmedCount}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/70 p-5">
-            <p className="text-xs text-[#9DB2A8]">Completadas</p>
-            <p className="mt-2 font-serif text-3xl font-semibold text-[#F3E9D2] tabular-nums">
+          <div className="rounded-2xl border border-white/10 bg-[#0C121D]/80 p-5">
+            <p className="text-xs text-[#94A3B8]">Completadas</p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#00E5FF] tabular-nums">
               {completedCount}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/70 p-5">
-            <p className="text-xs text-[#9DB2A8]">Ingresos Activos</p>
-            <p className="mt-2 font-serif text-3xl font-semibold text-[#E85D3F] tabular-nums">
+          <div className="rounded-2xl border border-white/10 bg-[#0C121D]/80 p-5">
+            <p className="text-xs text-[#94A3B8]">Ingresos Activos</p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#C4B5FD] tabular-nums">
               ${projectedRevenue}
             </p>
           </div>
-          <div className="rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/70 p-5">
-            <p className="text-xs text-[#9DB2A8]">Bloques Libres Hoy</p>
-            <p className="mt-2 font-serif text-3xl font-semibold text-[#34D399] tabular-nums">
+          <div className="rounded-2xl border border-white/10 bg-[#0C121D]/80 p-5">
+            <p className="text-xs text-[#94A3B8]">Bloques Libres Hoy</p>
+            <p className="mt-2 font-serif text-3xl font-bold text-[#10B981] tabular-nums">
               {todayFreeTotal}
             </p>
           </div>
         </div>
 
-        {/* Admin Section Tabs */}
+        {/* Tabs */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Secciones de administración"
-            className="inline-flex gap-1.5 rounded-full border border-[#F3E9D2]/12 bg-[#13261F]/80 p-1.5"
+            className="inline-flex gap-1.5 rounded-full border border-white/12 bg-[#0C121D]/90 p-1.5"
           >
             <button
               type="button"
@@ -196,14 +191,14 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
               aria-selected={activeTab === 'reservas'}
               onClick={() => setActiveTab('reservas')}
               className={`relative cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                activeTab === 'reservas' ? 'text-[#FAF8F5]' : 'text-[#9DB2A8] hover:text-[#F3E9D2]'
+                activeTab === 'reservas' ? 'text-[#05080E]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
               {activeTab === 'reservas' && (
                 <motion.span
                   layoutId="admin-tab-pill"
                   transition={{ type: 'spring', duration: 0.38, bounce: 0.15 }}
-                  className="absolute inset-0 rounded-full bg-[#E85D3F]"
+                  className="absolute inset-0 rounded-full bg-[#00E5FF]"
                 />
               )}
               <span className="relative z-10">Reservas y Clientes ({bookings.length})</span>
@@ -215,14 +210,14 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
               aria-selected={activeTab === 'horarios'}
               onClick={() => setActiveTab('horarios')}
               className={`relative cursor-pointer rounded-full px-5 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                activeTab === 'horarios' ? 'text-[#FAF8F5]' : 'text-[#9DB2A8] hover:text-[#F3E9D2]'
+                activeTab === 'horarios' ? 'text-[#05080E]' : 'text-[#94A3B8] hover:text-[#F8FAFC]'
               }`}
             >
               {activeTab === 'horarios' && (
                 <motion.span
                   layoutId="admin-tab-pill"
                   transition={{ type: 'spring', duration: 0.38, bounce: 0.15 }}
-                  className="absolute inset-0 rounded-full bg-[#E85D3F]"
+                  className="absolute inset-0 rounded-full bg-[#00E5FF]"
                 />
               )}
               <span className="relative z-10">Calendario &amp; Bloques de Horas</span>
@@ -230,14 +225,13 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
           </div>
         </div>
 
-        {/* TAB 1: BOOKINGS & CLIENT DATA */}
+        {/* TAB 1: BOOKINGS */}
         {activeTab === 'reservas' && (
           <div className="mt-6 space-y-5">
-            {/* Search & Filters */}
-            <div className="grid gap-3 rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/70 p-4 md:grid-cols-12">
+            <div className="grid gap-3 rounded-2xl border border-white/10 bg-[#0C121D]/80 p-4 md:grid-cols-12">
               <div className="relative md:col-span-5">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#9DB2A8]"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#94A3B8]"
                   aria-hidden="true"
                 />
                 <input
@@ -245,7 +239,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Buscar cliente, teléfono, email o código..."
-                  className="w-full rounded-xl border border-[#F3E9D2]/12 bg-[#0B1914]/80 py-2.5 pr-4 pl-10 text-sm text-[#FAF8F5] placeholder:text-[#9DB2A8]/60 focus:border-[#E85D3F] focus:outline-none"
+                  className="w-full rounded-xl border border-white/12 bg-[#05080E]/85 py-2.5 pr-4 pl-10 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
                 />
               </div>
 
@@ -254,7 +248,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                   aria-label="Filtrar por estado"
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as 'all' | BookingStatus)}
-                  className="w-full rounded-xl border border-[#F3E9D2]/12 bg-[#0B1914]/80 px-3.5 py-2.5 text-sm text-[#FAF8F5] focus:border-[#E85D3F] focus:outline-none"
+                  className="w-full rounded-xl border border-white/12 bg-[#05080E]/85 px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#00E5FF] focus:outline-none"
                 >
                   <option value="all">Todos los estados</option>
                   <option value="confirmada">Confirmadas</option>
@@ -268,9 +262,9 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                   aria-label="Filtrar por barbero"
                   value={barberFilter}
                   onChange={(e) => setBarberFilter(e.target.value)}
-                  className="w-full rounded-xl border border-[#F3E9D2]/12 bg-[#0B1914]/80 px-3.5 py-2.5 text-sm text-[#FAF8F5] focus:border-[#E85D3F] focus:outline-none"
+                  className="w-full rounded-xl border border-white/12 bg-[#05080E]/85 px-3.5 py-2.5 text-sm text-[#F8FAFC] focus:border-[#00E5FF] focus:outline-none"
                 >
-                  <option value="all">Todos los Master Barbers</option>
+                  <option value="all">Todos los Expert Barbers</option>
                   {BARBERS.map((b) => (
                     <option key={b.id} value={b.id}>
                       {b.name}
@@ -280,13 +274,12 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
               </div>
             </div>
 
-            {/* Bookings List */}
             {filteredBookings.length === 0 ? (
-              <div className="rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/60 p-12 text-center">
-                <p className="font-serif text-xl text-[#FAF8F5]">
+              <div className="rounded-3xl border border-white/10 bg-[#0C121D]/70 p-12 text-center">
+                <p className="font-serif text-xl text-[#F8FAFC]">
                   No hay reservas que coincidan con el filtro
                 </p>
-                <p className="mt-2 text-sm text-[#9DB2A8]">
+                <p className="mt-2 text-sm text-[#94A3B8]">
                   Prueba limpiando el buscador o seleccionando otro estado.
                 </p>
                 <button
@@ -296,7 +289,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                     setStatusFilter('all');
                     setBarberFilter('all');
                   }}
-                  className="btn-press mt-5 cursor-pointer rounded-full border border-[#F3E9D2]/20 bg-[#0B1914] px-5 py-2.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F]"
+                  className="btn-press mt-5 cursor-pointer rounded-full border border-white/20 bg-[#05080E] px-5 py-2.5 text-xs font-semibold text-[#00E5FF]"
                 >
                   Limpiar filtros
                 </button>
@@ -308,13 +301,12 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                   return (
                     <div
                       key={booking.id}
-                      className="rounded-2xl border border-[#F3E9D2]/12 bg-[#13261F]/75 p-5 transition-colors hover:border-[#F3E9D2]/25"
+                      className="rounded-2xl border border-white/10 bg-[#0C121D]/85 p-5 transition-colors hover:border-[#00E5FF]/35"
                     >
                       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-                        {/* Left: Client & Contact Info */}
                         <div className="space-y-2">
                           <div className="flex flex-wrap items-center gap-2.5">
-                            <span className="rounded-full bg-[#0B1914] px-2.5 py-1 text-xs font-semibold tracking-wider text-[#F3E9D2] tabular-nums">
+                            <span className="rounded-full bg-[#05080E] px-2.5 py-1 font-mono text-xs font-semibold tracking-wider text-[#00E5FF] tabular-nums">
                               {booking.code}
                             </span>
                             <span
@@ -322,53 +314,52 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                             >
                               {badge.label}
                             </span>
-                            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#FAF8F5] tabular-nums">
-                              <Calendar className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                            <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#F8FAFC] tabular-nums">
+                              <Calendar className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
                               {booking.dateIso} · {booking.timeSlot}
                             </span>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-                            <h3 className="flex items-center gap-1.5 font-serif text-xl font-semibold text-[#FAF8F5]">
-                              <User className="h-4 w-4 text-[#E85D3F]" aria-hidden="true" />
+                            <h3 className="flex items-center gap-1.5 font-serif text-xl font-semibold text-[#F8FAFC]">
+                              <User className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
                               {booking.clientName}
                             </h3>
                             <a
                               href={`tel:${booking.clientPhone}`}
-                              className="inline-flex items-center gap-1.5 text-xs text-[#9DB2A8] hover:text-[#F3E9D2] tabular-nums"
+                              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#CBD5E1] hover:text-[#00E5FF] tabular-nums"
                             >
-                              <Phone className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                              <Phone className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
                               {booking.clientPhone}
                             </a>
                             {booking.clientEmail && (
-                              <span className="inline-flex items-center gap-1.5 text-xs text-[#9DB2A8]">
-                                <Mail className="h-3.5 w-3.5 text-[#F3E9D2]" aria-hidden="true" />
+                              <span className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8]">
+                                <Mail className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
                                 {booking.clientEmail}
                               </span>
                             )}
                           </div>
 
-                          <p className="text-xs text-[#9DB2A8]">
-                            <span className="font-semibold text-[#F3E9D2]">{booking.serviceName}</span>{' '}
+                          <p className="text-xs text-[#94A3B8]">
+                            <span className="font-semibold text-[#F8FAFC]">{booking.serviceName}</span>{' '}
                             (<span className="tabular-nums">${booking.servicePrice}</span> ·{' '}
                             {booking.serviceDuration}) con{' '}
-                            <span className="font-medium text-[#FAF8F5]">{booking.barberName}</span>
+                            <span className="font-medium text-[#00E5FF]">{booking.barberName}</span>
                           </p>
 
                           {booking.notes && (
-                            <p className="rounded-xl border border-[#F3E9D2]/8 bg-[#0B1914]/55 px-3 py-2 text-xs text-[#9DB2A8]">
+                            <p className="rounded-xl border border-white/8 bg-[#05080E]/65 px-3 py-2 text-xs text-[#CBD5E1]">
                               Nota: {booking.notes}
                             </p>
                           )}
                         </div>
 
-                        {/* Right: Actions */}
                         <div className="flex flex-wrap items-center gap-2">
                           {booking.status !== 'completada' && (
                             <button
                               type="button"
                               onClick={() => updateBookingStatus(booking.id, 'completada')}
-                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#34D399]/35 bg-[#34D399]/12 px-3.5 py-2 text-xs font-semibold text-[#34D399] hover:bg-[#34D399]/22"
+                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#00E5FF]/35 bg-[#00E5FF]/12 px-3.5 py-2 text-xs font-semibold text-[#00E5FF] hover:bg-[#00E5FF]/22"
                             >
                               <Check className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Completar</span>
@@ -379,7 +370,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                             <button
                               type="button"
                               onClick={() => updateBookingStatus(booking.id, 'confirmada')}
-                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F3E9D2]/25 bg-[#0B1914] px-3.5 py-2 text-xs font-semibold text-[#F3E9D2]"
+                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-white/25 bg-[#05080E] px-3.5 py-2 text-xs font-semibold text-[#F8FAFC]"
                             >
                               <span>Reactivar</span>
                             </button>
@@ -389,7 +380,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                             <button
                               type="button"
                               onClick={() => updateBookingStatus(booking.id, 'cancelada')}
-                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E85D3F]/35 bg-[#E85D3F]/12 px-3.5 py-2 text-xs font-semibold text-[#E85D3F] hover:bg-[#E85D3F]/22"
+                              className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#F43F5E]/35 bg-[#F43F5E]/12 px-3.5 py-2 text-xs font-semibold text-[#F43F5E] hover:bg-[#F43F5E]/22"
                             >
                               <XCircle className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Cancelar y liberar</span>
@@ -400,7 +391,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                             type="button"
                             onClick={() => deleteBooking(booking.id)}
                             aria-label={`Eliminar reserva ${booking.code}`}
-                            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F3E9D2]/12 bg-[#0B1914]/70 text-[#9DB2A8] hover:border-[#E85D3F] hover:text-[#E85D3F]"
+                            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/12 bg-[#05080E]/70 text-[#94A3B8] hover:border-[#F43F5E] hover:text-[#F43F5E]"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -414,16 +405,15 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
           </div>
         )}
 
-        {/* TAB 2: TIME BLOCKS & SCHEDULE MANAGER */}
+        {/* TAB 2: SCHEDULE & BLOCKS */}
         {activeTab === 'horarios' && (
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
-            {/* Left: Add & Manage Global Time Blocks */}
             <div className="space-y-5 lg:col-span-4">
-              <div className="rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/80 p-6">
-                <h2 className="font-serif text-xl font-semibold text-[#FAF8F5]">
+              <div className="rounded-3xl border border-white/12 bg-[#0C121D]/90 p-6">
+                <h2 className="font-serif text-xl font-semibold text-[#F8FAFC]">
                   Añadir bloque de hora
                 </h2>
-                <p className="mt-1 text-xs text-[#9DB2A8]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   Agrega nuevos horarios disponibles al calendario de los clientes.
                 </p>
 
@@ -433,11 +423,11 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                     value={newSlotInput}
                     onChange={(e) => setNewSlotInput(e.target.value)}
                     aria-label="Nueva hora de bloque"
-                    className="flex-1 rounded-xl border border-[#F3E9D2]/15 bg-[#0B1914] px-3.5 py-2.5 text-sm text-[#FAF8F5] focus:border-[#E85D3F] focus:outline-none"
+                    className="flex-1 rounded-xl border border-white/15 bg-[#05080E] px-3.5 py-2.5 font-mono text-sm text-[#F8FAFC] focus:border-[#00E5FF] focus:outline-none"
                   />
                   <button
                     type="submit"
-                    className="btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#E85D3F] px-4 py-2.5 text-xs font-semibold text-[#FAF8F5] hover:bg-[#F47458]"
+                    className="btn-press btn-cyber inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs font-bold text-[#05080E]"
                   >
                     <Plus className="h-4 w-4" aria-hidden="true" />
                     <span>Añadir</span>
@@ -447,29 +437,29 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                 {slotFeedback && (
                   <p
                     className={`mt-2.5 text-xs font-medium ${
-                      slotFeedback.ok ? 'text-[#34D399]' : 'text-[#E85D3F]'
+                      slotFeedback.ok ? 'text-[#10B981]' : 'text-[#F43F5E]'
                     }`}
                   >
                     {slotFeedback.msg}
                   </p>
                 )}
 
-                <div className="mt-6 border-t border-[#F3E9D2]/10 pt-5">
-                  <p className="mb-3 text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <p className="mb-3 font-mono text-xs font-semibold tracking-wider text-[#00E5FF] uppercase">
                     Bloques activos ({timeSlots.length})
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {timeSlots.map((slot) => (
                       <span
                         key={slot}
-                        className="inline-flex items-center gap-1.5 rounded-full border border-[#F3E9D2]/15 bg-[#0B1914] px-3 py-1.5 text-xs font-medium text-[#FAF8F5] tabular-nums"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#05080E] px-3 py-1.5 font-mono text-xs font-medium text-[#F8FAFC] tabular-nums"
                       >
                         {slot}
                         <button
                           type="button"
                           onClick={() => removeTimeSlot(slot)}
                           aria-label={`Quitar bloque ${slot}`}
-                          className="cursor-pointer text-[#9DB2A8] hover:text-[#E85D3F]"
+                          className="cursor-pointer text-[#94A3B8] hover:text-[#F43F5E]"
                         >
                           ×
                         </button>
@@ -480,14 +470,13 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
               </div>
             </div>
 
-            {/* Right: Per-Day & Per-Barber Block Occupancy / Blocking */}
-            <div className="rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/80 p-6 lg:col-span-8">
+            <div className="rounded-3xl border border-white/12 bg-[#0C121D]/90 p-6 lg:col-span-8">
               <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
                 <div>
-                  <h2 className="font-serif text-xl font-semibold text-[#FAF8F5]">
+                  <h2 className="font-serif text-xl font-semibold text-[#F8FAFC]">
                     Control de Bloques por Día y Barbero
                   </h2>
-                  <p className="mt-1 text-xs text-[#9DB2A8]">
+                  <p className="mt-1 text-xs text-[#94A3B8]">
                     Revisa quién reservó cada hora o bloquea/desbloquea turnos manualmente.
                   </p>
                 </div>
@@ -498,11 +487,10 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                   onChange={(e) => setBlockReason(e.target.value)}
                   aria-label="Motivo de bloqueo"
                   placeholder="Motivo de bloqueo"
-                  className="rounded-xl border border-[#F3E9D2]/12 bg-[#0B1914] px-3.5 py-2 text-xs text-[#FAF8F5] focus:border-[#E85D3F] focus:outline-none sm:w-52"
+                  className="rounded-xl border border-white/12 bg-[#05080E] px-3.5 py-2 text-xs text-[#F8FAFC] focus:border-[#00E5FF] focus:outline-none sm:w-52"
                 />
               </div>
 
-              {/* Barber selector */}
               <div className="mt-5 flex flex-wrap gap-2">
                 {BARBERS.map((b) => {
                   const active = manageBarberId === b.id;
@@ -513,8 +501,8 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                       onClick={() => setManageBarberId(b.id)}
                       className={`btn-press cursor-pointer rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
                         active
-                          ? 'border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5]'
-                          : 'border-[#F3E9D2]/15 bg-[#0B1914] text-[#9DB2A8] hover:text-[#FAF8F5]'
+                          ? 'border-[#00E5FF] bg-[#00E5FF] text-[#05080E]'
+                          : 'border-white/15 bg-[#05080E] text-[#94A3B8] hover:text-[#F8FAFC]'
                       }`}
                     >
                       {b.name}
@@ -523,11 +511,10 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                 })}
               </div>
 
-              {/* Full Monthly Calendar */}
               <div className="mt-4">
-                <div className="mb-2 flex items-center justify-between text-xs text-[#9DB2A8]">
+                <div className="mb-2 flex items-center justify-between text-xs text-[#94A3B8]">
                   <span>Fecha seleccionada:</span>
-                  <span className="font-semibold text-[#F3E9D2]">
+                  <span className="font-mono font-semibold text-[#00E5FF]">
                     {formatIsoReadable(manageDate)}
                   </span>
                 </div>
@@ -539,7 +526,6 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                 />
               </div>
 
-              {/* Slots Matrix */}
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {timeSlots.map((slot) => {
                   const info = getSlotAvailability(manageDate, manageBarberId, slot);
@@ -549,34 +535,34 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                       key={slot}
                       className={`flex items-center justify-between gap-3 rounded-2xl border p-4 ${
                         info.status === 'booked'
-                          ? 'border-[#E85D3F]/35 bg-[#E85D3F]/10'
+                          ? 'border-[#F43F5E]/35 bg-[#F43F5E]/10'
                           : info.status === 'blocked'
-                            ? 'border-[#F3E9D2]/15 bg-[#0B1914]/45'
-                            : 'border-[#34D399]/25 bg-[#0B1914]/75'
+                            ? 'border-white/12 bg-[#05080E]/50'
+                            : 'border-[#10B981]/30 bg-[#05080E]/80'
                       }`}
                     >
                       <div>
                         <div className="flex items-center gap-2">
-                          <Clock className="h-4 w-4 text-[#F3E9D2]" aria-hidden="true" />
-                          <span className="font-serif text-lg font-semibold text-[#FAF8F5] tabular-nums">
+                          <Clock className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                          <span className="font-mono text-base font-semibold text-[#F8FAFC] tabular-nums">
                             {slot}
                           </span>
                         </div>
                         {info.status === 'booked' && info.booking ? (
                           <div className="mt-1 text-xs">
-                            <p className="font-semibold text-[#FAF8F5]">
+                            <p className="font-semibold text-[#F8FAFC]">
                               {info.booking.clientName} ({info.booking.code})
                             </p>
-                            <p className="text-[#9DB2A8]">
+                            <p className="text-[#94A3B8]">
                               {info.booking.serviceName} · {info.booking.clientPhone}
                             </p>
                           </div>
                         ) : info.status === 'blocked' ? (
-                          <p className="mt-1 text-xs text-[#9DB2A8]">
+                          <p className="mt-1 text-xs text-[#94A3B8]">
                             Bloqueado: {info.blockReason}
                           </p>
                         ) : (
-                          <p className="mt-1 text-xs text-[#34D399]">Disponible para clientes</p>
+                          <p className="mt-1 text-xs text-[#10B981]">Disponible para clientes</p>
                         )}
                       </div>
 
@@ -585,7 +571,7 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                           <button
                             type="button"
                             onClick={() => updateBookingStatus(info.booking!.id, 'cancelada')}
-                            className="btn-press cursor-pointer rounded-full border border-[#E85D3F]/40 bg-[#0B1914] px-3 py-1.5 text-[11px] font-semibold text-[#E85D3F] hover:bg-[#E85D3F] hover:text-[#FAF8F5]"
+                            className="btn-press cursor-pointer rounded-full border border-[#F43F5E]/40 bg-[#05080E] px-3 py-1.5 text-[11px] font-semibold text-[#F43F5E] hover:bg-[#F43F5E] hover:text-[#F8FAFC]"
                           >
                             Liberar
                           </button>
@@ -597,8 +583,8 @@ export function AdminDashboard({ onBackToSite, onOpenNewBooking }: AdminDashboar
                             }
                             className={`btn-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold ${
                               info.status === 'blocked'
-                                ? 'border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]'
-                                : 'border-[#F3E9D2]/20 bg-[#13261F] text-[#F3E9D2] hover:border-[#E85D3F]'
+                                ? 'border-[#10B981]/40 bg-[#10B981]/15 text-[#10B981]'
+                                : 'border-white/20 bg-[#0C121D] text-[#F8FAFC] hover:border-[#00E5FF]'
                             }`}
                           >
                             {info.status === 'blocked' ? (

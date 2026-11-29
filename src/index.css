@@ -1,16 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-forest: #0B1914;
-  --color-moss: #13261F;
-  --color-terracotta: #E85D3F;
-  --color-terracotta-bright: #F47458;
-  --color-sand: #F3E9D2;
-  --color-bone: #FAF8F5;
-  --color-sage: #9DB2A8;
+  --color-obsidian: #05080E;
+  --color-panel: #0C121D;
+  --color-panel-elevated: #121B2B;
+  --color-cyan-pulse: #00E5FF;
+  --color-electric-blue: #3B82F6;
+  --color-plasma: #7C5CFF;
+  --color-ice: #F8FAFC;
+  --color-slate-muted: #94A3B8;
 
-  --font-serif: "Fraunces", Georgia, serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 :root {
@@ -23,16 +25,16 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
-  background-color: #0B1914;
-  color: #FAF8F5;
+  background-color: #05080E;
+  color: #F8FAFC;
   font-family: var(--font-sans);
 }
 
 body {
-  background-color: #0B1914;
-  color: #FAF8F5;
+  background-color: #05080E;
+  color: #F8FAFC;
   overflow-x: hidden;
-  caret-color: #E85D3F;
+  caret-color: #00E5FF;
 }
 
 ::-webkit-scrollbar {
@@ -40,21 +42,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0B1914;
+  background: #05080E;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1F3B30;
+  background: #1E293B;
   border-radius: 9999px;
-  border: 2px solid #0B1914;
+  border: 2px solid #05080E;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #E85D3F;
+  background: #00E5FF;
 }
 
 :focus-visible {
-  outline: 2px solid #E85D3F;
+  outline: 2px solid #00E5FF;
   outline-offset: 3px;
 }
 
@@ -69,16 +71,16 @@ button,
   user-select: none;
 }
 
-/* Circular emblem disc inspired by reference navbar */
+/* Circular logo emblem tilt & halo */
 .logo-disc {
   transition: transform 280ms var(--ease-out), box-shadow 280ms ease;
 }
 
 .logo-disc:hover {
-  transform: rotate(-4deg) scale(1.05);
+  transform: rotate(-4deg) scale(1.06);
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.42);
 }
 
-/* Smooth zoom on editorial photography */
 .zoom-img {
   transition: transform 700ms var(--ease-out);
 }
@@ -89,7 +91,6 @@ button,
   }
 }
 
-/* Tactile press feedback */
 .btn-press {
   transition:
     transform 130ms var(--ease-out),
@@ -103,23 +104,31 @@ button,
   transform: scale(0.96);
 }
 
-/* Terracotta gradient CTA with diagonal shimmer */
-.btn-terracotta {
-  background: linear-gradient(135deg, #E85D3F 0%, #D94D30 55%, #C43D22 100%);
-  box-shadow: 0 12px 30px -8px rgba(232, 93, 63, 0.48);
+/* Futuristic electric cyan primary CTA */
+.btn-cyber {
+  background: linear-gradient(135deg, #00E5FF 0%, #0EA5E9 55%, #2563EB 100%);
+  box-shadow: 0 12px 30px -8px rgba(0, 229, 255, 0.45);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-terracotta:hover {
-    box-shadow: 0 16px 36px -6px rgba(232, 93, 63, 0.62);
+  .btn-cyber:hover {
+    box-shadow: 0 16px 38px -6px rgba(0, 229, 255, 0.65);
   }
 }
 
-/* Frosted glass card */
+/* Frosted tech glass panel */
 .glass-panel {
-  background: rgba(19, 38, 31, 0.72);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(243, 233, 210, 0.14);
+  background: rgba(12, 18, 29, 0.78);
+  backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+}
+
+/* Subtle futuristic tech grid */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
 @media (pointer: coarse) {
@@ -146,7 +155,7 @@ button,
 .marquee-track {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 30s linear infinite;
+  animation: marquee-scroll 28s linear infinite;
   will-change: transform;
 }
 

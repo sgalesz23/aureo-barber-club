@@ -11,7 +11,7 @@ import {
   Sparkles,
   Wind,
 } from 'lucide-react';
-import { AMENITIES, BARBERS, getUpcomingDates, type BarberItem } from '../data/aureoData';
+import { AMENITIES, BARBERS, GR_BUSINESS, toLocalIsoDate, type BarberItem } from '../data/grStudiosData';
 import { useBookingStore } from '../context/BookingContext';
 
 interface ExperienceAndBarbersSectionProps {
@@ -31,7 +31,7 @@ function BarberGalleryCard({
 }) {
   const [activeImgIdx, setActiveImgIdx] = useState(0);
   const { timeSlots, getSlotAvailability } = useBookingStore();
-  const todayIso = useMemo(() => getUpcomingDates(1)[0].iso, []);
+  const todayIso = useMemo(() => toLocalIsoDate(new Date()), []);
 
   const freeSlotsToday = timeSlots.filter(
     (slot) => getSlotAvailability(todayIso, barber.id, slot).status === 'available'
@@ -40,28 +40,26 @@ function BarberGalleryCard({
     freeSlotsToday.length > 0 ? `${freeSlotsToday.length} turnos hoy` : 'Sin turnos hoy';
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-[2rem] border border-[#F3E9D2]/12 bg-[#13261F]/85 p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-colors duration-300 hover:border-[#E85D3F]/45">
-      {/* Main showcase image with top-left and top-right pills */}
-      <div className="relative aspect-[4/4.2] overflow-hidden rounded-[1.5rem] bg-[#0B1914]">
+    <article className="group flex flex-col overflow-hidden rounded-[2rem] border border-white/12 bg-[#0C121D]/90 p-5 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] backdrop-blur-xl transition-colors duration-300 hover:border-[#00E5FF]/50">
+      <div className="relative aspect-[4/4.2] overflow-hidden rounded-[1.5rem] bg-[#05080E]">
         <img
           src={barber.gallery[activeImgIdx]}
           alt={`${barber.name} — ${barber.role}`}
           loading="lazy"
           className="zoom-img h-full w-full object-cover object-top"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1914]/70 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05080E]/75 via-transparent to-transparent" />
 
-        <span className="absolute top-3.5 left-3.5 rounded-full border border-[#F3E9D2]/20 bg-[#0B1914]/75 px-3 py-1 text-[10px] font-semibold tracking-[0.14em] text-[#F3E9D2] uppercase backdrop-blur-md">
+        <span className="absolute top-3.5 left-3.5 rounded-full border border-white/20 bg-[#05080E]/80 px-3 py-1 font-mono text-[10px] font-semibold tracking-[0.14em] text-[#00E5FF] uppercase backdrop-blur-md">
           {barber.badgeLabel}
         </span>
 
-        <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-[#F3E9D2]/20 bg-[#0B1914]/80 px-3 py-1 text-[11px] font-medium text-[#FAF8F5] backdrop-blur-md tabular-nums">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
+        <span className="absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#05080E]/85 px-3 py-1 text-[11px] font-medium text-[#F8FAFC] backdrop-blur-md tabular-nums">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
           {liveAvailability}
         </span>
       </div>
 
-      {/* Interactive square thumbnail switcher (inspired by reference room cards) */}
       <div className="mt-3 grid grid-cols-3 gap-2.5">
         {barber.gallery.map((thumb, idx) => {
           const isSelected = activeImgIdx === idx;
@@ -74,8 +72,8 @@ function BarberGalleryCard({
               onClick={() => setActiveImgIdx(idx)}
               className={`btn-press aspect-square cursor-pointer overflow-hidden rounded-xl border-2 transition-all ${
                 isSelected
-                  ? 'border-[#E85D3F] shadow-[0_0_0_2px_rgba(232,93,63,0.25)]'
-                  : 'border-transparent opacity-65 hover:opacity-100'
+                  ? 'border-[#00E5FF] shadow-[0_0_0_2px_rgba(0,229,255,0.25)]'
+                  : 'border-transparent opacity-60 hover:opacity-100'
               }`}
             >
               <img src={thumb} alt="" loading="lazy" className="h-full w-full object-cover" />
@@ -84,24 +82,23 @@ function BarberGalleryCard({
         })}
       </div>
 
-      {/* Details */}
       <div className="mt-5 flex flex-1 flex-col justify-between">
         <div>
           <div className="flex items-baseline justify-between gap-2">
-            <h3 className="font-serif text-2xl font-semibold text-[#FAF8F5]">{barber.name}</h3>
-            <span className="inline-flex items-center gap-1 text-xs font-medium text-[#E85D3F] tabular-nums">
+            <h3 className="font-serif text-2xl font-semibold text-[#F8FAFC]">{barber.name}</h3>
+            <span className="inline-flex items-center gap-1 font-mono text-xs font-medium text-[#00E5FF] tabular-nums">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-              Próx. {freeSlotsToday[0] ?? 'Mañana'}
+              {freeSlotsToday[0] ?? 'Mañana'}
             </span>
           </div>
-          <p className="mt-0.5 text-xs font-medium text-[#F3E9D2]">{barber.role}</p>
-          <p className="mt-3 text-sm leading-relaxed text-[#9DB2A8]">{barber.bio}</p>
+          <p className="mt-0.5 text-xs font-medium text-[#CBD5E1]">{barber.role}</p>
+          <p className="mt-3 text-sm leading-relaxed text-[#94A3B8]">{barber.bio}</p>
 
           <div className="mt-4 flex flex-wrap gap-1.5">
             {barber.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-full border border-[#F3E9D2]/12 bg-[#0B1914]/65 px-2.5 py-1 text-[11px] font-medium text-[#F3E9D2]"
+                className="rounded-full border border-white/10 bg-[#05080E]/70 px-2.5 py-1 text-[11px] font-medium text-[#CBD5E1]"
               >
                 {tag}
               </span>
@@ -112,7 +109,7 @@ function BarberGalleryCard({
         <button
           type="button"
           onClick={() => onBook(barber)}
-          className="btn-press btn-terracotta mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-semibold text-[#FAF8F5]"
+          className="btn-press btn-cyber mt-6 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-bold text-[#05080E]"
         >
           <span>Reservar con {barber.name.split(' ')[0]}</span>
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -126,7 +123,7 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
   return (
     <section id="experiencia" className="relative z-10 px-4 py-24 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl space-y-28">
-        {/* Part 1: Editorial Story (2-column split with overlapping photos) */}
+        {/* Part 1: Editorial Tech Studio Story */}
         <div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -134,40 +131,38 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.6, ease: EASE_OUT }}
           >
-            <h2 className="font-serif text-3xl leading-[1.12] font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-              Un oasis de precisión y calma{' '}
-              <span className="italic font-normal text-[#E85D3F]">en el corazón de Polanco</span>
+            <h2 className="font-serif text-3xl leading-[1.1] font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
+              Cultura urbana y precisión{' '}
+              <span className="italic text-[#00E5FF]">hasta la medianoche</span>
             </h2>
 
-            <p className="mt-6 text-base leading-relaxed text-[#9DB2A8]">
-              En AUREO Barber Club transformamos un hábito cotidiano en un momento de desconexión.
-              Cada estación está equipada con herramientas japonesas, sillones artesanales y
-              productos botánicos pensados para cuidar el cabello y la piel sin prisas.
+            <p className="mt-6 text-base leading-relaxed text-[#94A3B8]">
+              En <strong className="text-[#F8FAFC]">{GR_BUSINESS.brand}</strong> fusionamos la
+              técnica clásica de navaja con una atmósfera futurista y tecnológica en el corazón de{' '}
+              <strong className="text-[#F8FAFC]">El Viñedo, Valencia</strong>.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#9DB2A8]">
-              Desde un degradado milimétrico hasta una sesión de vapor de ozono y navaja libre,
-              trabajamos con agenda puntual para dedicarte atención real de principio a fin.
+            <p className="mt-4 text-base leading-relaxed text-[#94A3B8]">
+              Abiertos de lunes a domingo desde las 9:00 a.m. hasta las 12:00 a.m., para que
+              puedas agendar tu corte o arreglo de barba a tu ritmo, sin filas ni esperas.
             </p>
 
-            {/* 2-stat row separated by vertical divider */}
-            <div className="mt-9 flex items-center gap-8 border-t border-[#F3E9D2]/12 pt-8">
+            <div className="mt-9 flex items-center gap-8 border-t border-white/12 pt-8">
               <div>
-                <p className="font-serif text-4xl font-semibold text-[#FAF8F5] tabular-nums">
+                <p className="font-serif text-4xl font-semibold text-[#F8FAFC] tabular-nums">
                   4.9
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#9DB2A8]">Calificación de clientes</p>
+                <p className="mt-1 text-xs font-medium text-[#94A3B8]">Calificación en Valencia</p>
               </div>
-              <div className="h-14 w-px bg-[#F3E9D2]/15" aria-hidden="true" />
+              <div className="h-14 w-px bg-white/15" aria-hidden="true" />
               <div>
-                <p className="font-serif text-4xl font-semibold text-[#E85D3F] tabular-nums">
-                  100%
+                <p className="font-serif text-4xl font-semibold text-[#00E5FF] tabular-nums">
+                  15h
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#9DB2A8]">Atención de autor</p>
+                <p className="mt-1 text-xs font-medium text-[#94A3B8]">Horario continuo diario</p>
               </div>
             </div>
           </motion.div>
 
-          {/* Overlapping Dual Photo Composition */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -175,42 +170,42 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
             transition={{ duration: 0.65, ease: EASE_OUT }}
             className="relative grid grid-cols-2 gap-4 sm:gap-6"
           >
-            <div className="group mt-10 overflow-hidden rounded-[2rem] border border-[#F3E9D2]/15 bg-[#13261F] shadow-2xl">
+            <div className="group mt-10 overflow-hidden rounded-[2rem] border border-white/15 bg-[#0C121D] shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85"
-                alt="Estaciones de cuero y madera en AUREO"
+                alt="Estaciones de GR Studios Barbería"
                 loading="lazy"
                 className="zoom-img aspect-[3/4] w-full object-cover"
               />
             </div>
-            <div className="group overflow-hidden rounded-[2rem] border border-[#F3E9D2]/15 bg-[#13261F] shadow-2xl">
+            <div className="group overflow-hidden rounded-[2rem] border border-white/15 bg-[#0C121D] shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85"
-                alt="Herramientas de acero forjado"
+                alt="Herramientas profesionales GR Studios"
                 loading="lazy"
                 className="zoom-img aspect-[3/4] w-full object-cover"
               />
             </div>
 
-            <div className="glass-panel absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium whitespace-nowrap text-[#F3E9D2] shadow-xl">
-              <MapPin className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-              <span>Av. Presidente Masaryk 418 · Valet incluido</span>
+            <div className="glass-panel absolute bottom-5 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium whitespace-nowrap text-[#F8FAFC] shadow-xl">
+              <MapPin className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+              <span>C.C. Caissa · Av. 106, El Viñedo</span>
             </div>
           </motion.div>
         </div>
 
-        {/* Part 2: Master Barbers with Interactive Thumbnail Switchers */}
+        {/* Part 2: Expert Barbers */}
         <div id="barberos" className="scroll-mt-24">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <h2 className="font-serif text-3xl font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-                Entre tijera, navaja{' '}
-                <span className="italic font-normal text-[#F3E9D2]">y tu estilo personal</span>
+              <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
+                Equipo de{' '}
+                <span className="italic text-[#00E5FF]">Expert Barbers</span>
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#9DB2A8]">
-              Conoce a nuestros tres Master Barbers, explora sus trabajos y agenda directamente el
-              turno que mejor se adapte a tu horario.
+            <p className="max-w-md text-sm leading-relaxed text-[#94A3B8]">
+              Explora los trabajos de cada barbero con sus miniaturas y agenda directamente en su
+              calendario mensual.
             </p>
           </div>
 
@@ -221,15 +216,15 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
           </div>
         </div>
 
-        {/* Part 3: 5-column Amenity Strip (inspired by "Todas las habitaciones incluyen") */}
+        {/* Part 3: 5-column Amenity Strip */}
         <div>
           <div className="mb-8 flex items-center justify-between">
-            <h3 className="font-serif text-2xl font-light text-[#FAF8F5] sm:text-3xl">
-              Todas las citas incluyen
+            <h3 className="font-serif text-2xl font-semibold text-[#F8FAFC] sm:text-3xl">
+              Incluido en tu visita
             </h3>
-            <span className="hidden items-center gap-1.5 text-xs text-[#F3E9D2] sm:inline-flex">
-              <Sparkles className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-              <span>Estándar AUREO</span>
+            <span className="hidden items-center gap-1.5 font-mono text-xs text-[#00E5FF] sm:inline-flex">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>GR LAB STANDARD</span>
             </span>
           </div>
 
@@ -239,15 +234,15 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
               return (
                 <div
                   key={amenity.id}
-                  className="group rounded-[2rem] border border-[#F3E9D2]/12 bg-[#13261F]/70 p-6 transition-colors duration-300 hover:border-[#E85D3F]/45"
+                  className="group rounded-[2rem] border border-white/10 bg-[#0C121D]/80 p-6 transition-colors duration-300 hover:border-[#00E5FF]/45"
                 >
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E85D3F]/15 text-[#E85D3F] transition-all duration-300 group-hover:rotate-6 group-hover:bg-[#E85D3F] group-hover:text-[#FAF8F5]">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00E5FF]/12 text-[#00E5FF] transition-all duration-300 group-hover:rotate-6 group-hover:bg-[#00E5FF] group-hover:text-[#05080E]">
                     <Icon className="h-6 w-6" aria-hidden="true" />
                   </div>
-                  <h4 className="mt-5 font-serif text-lg font-medium text-[#FAF8F5]">
+                  <h4 className="mt-5 font-serif text-xl font-semibold text-[#F8FAFC]">
                     {amenity.title}
                   </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#9DB2A8]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">
                     {amenity.description}
                   </p>
                 </div>

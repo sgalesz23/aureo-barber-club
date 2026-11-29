@@ -1,6 +1,7 @@
 import { ArrowUpRight, Clock, Compass, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { GR_BUSINESS } from '../data/grStudiosData';
 
-const MAP_QUERY = encodeURIComponent('Av. Presidente Masaryk 418, Polanco, Ciudad de México');
+const MAP_QUERY = encodeURIComponent(GR_BUSINESS.mapQuery);
 const GOOGLE_MAPS_EMBED = `https://www.google.com/maps?q=${MAP_QUERY}&output=embed`;
 const GOOGLE_MAPS_LINK = `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`;
 
@@ -8,62 +9,68 @@ export function LocationSection() {
   return (
     <section
       id="ubicacion"
-      className="relative z-10 border-t border-[#F3E9D2]/10 bg-[#0B1914] px-4 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 border-t border-white/10 bg-[#05080E] px-4 py-24 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <div className="mb-12">
-          <h2 className="font-serif text-3xl font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-            En el corazón de{' '}
-            <span className="italic font-normal text-[#E85D3F]">Polanco</span>
+          <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
+            Encuéntranos en <span className="italic text-[#00E5FF]">El Viñedo</span>
           </h2>
         </div>
 
-        {/* 12-column split inspired by Paulina Mar's #ubicacion */}
         <div className="grid gap-10 lg:grid-cols-12 lg:items-stretch">
-          {/* Left 5 columns: 3 rounded contact/info cards + 2 action pills */}
           <div className="flex flex-col justify-between gap-4 lg:col-span-5">
             <div className="space-y-4">
-              <div className="flex items-start gap-4 rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/85 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#E85D3F]/15 text-[#E85D3F]">
+              <div className="flex items-start gap-4 rounded-3xl border border-white/12 bg-[#0C121D]/90 p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#00E5FF]/15 text-[#00E5FF]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#FAF8F5]">Dirección</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#9DB2A8]">
-                    Av. Presidente Masaryk 418
+                  <h3 className="text-sm font-semibold text-[#F8FAFC]">Dirección exacta</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-[#CBD5E1]">
+                    {GR_BUSINESS.addressLine1}
                     <br />
-                    Polanco, Miguel Hidalgo
+                    <span className="text-[#94A3B8]">{GR_BUSINESS.addressNote}</span>
                     <br />
-                    Ciudad de México
+                    {GR_BUSINESS.city}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/85 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#34D399]/15 text-[#34D399]">
+              <div className="flex items-start gap-4 rounded-3xl border border-white/12 bg-[#0C121D]/90 p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#10B981]/15 text-[#10B981]">
                   <Phone className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#FAF8F5]">Teléfonos &amp; Horarios</h3>
-                  <p className="mt-1 text-sm text-[#FAF8F5] tabular-nums">+52 55 4120 8900</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#9DB2A8] tabular-nums">
-                    <Clock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
-                    Mar – Sáb 10:00–21:00 · Dom 11:00–16:00
+                  <h3 className="text-sm font-semibold text-[#F8FAFC]">Teléfono &amp; Horario</h3>
+                  <a
+                    href={GR_BUSINESS.phoneHref}
+                    className="mt-1 inline-block font-mono text-sm font-semibold text-[#00E5FF] hover:underline tabular-nums"
+                  >
+                    {GR_BUSINESS.phoneDisplay}
+                  </a>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#94A3B8] tabular-nums">
+                    <Clock className="h-3.5 w-3.5 text-[#10B981]" aria-hidden="true" />
+                    {GR_BUSINESS.hours}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-4 rounded-3xl border border-[#F3E9D2]/12 bg-[#13261F]/85 p-6">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#F3E9D2]/15 text-[#F3E9D2]">
+              <div className="flex items-start gap-4 rounded-3xl border border-white/12 bg-[#0C121D]/90 p-6">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#7C5CFF]/20 text-[#C4B5FD]">
                   <Compass className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#FAF8F5]">Muy cerca de</h3>
+                  <h3 className="text-sm font-semibold text-[#F8FAFC]">Puntos de referencia</h3>
                   <div className="mt-2.5 flex flex-wrap gap-2">
-                    {['Parque Lincoln', 'Av. Horacio', 'Metro Polanco'].map((landmark) => (
+                    {[
+                      'C.C. Caissa',
+                      'Carnicería La Victoriana',
+                      'Av. 106 El Viñedo',
+                    ].map((landmark) => (
                       <span
                         key={landmark}
-                        className="rounded-full border border-[#F3E9D2]/15 bg-[#0B1914] px-3 py-1 text-xs font-medium text-[#F3E9D2]"
+                        className="rounded-full border border-white/12 bg-[#05080E] px-3 py-1 text-xs font-medium text-[#CBD5E1]"
                       >
                         {landmark}
                       </span>
@@ -78,39 +85,42 @@ export function LocationSection() {
                 href={GOOGLE_MAPS_LINK}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-press btn-terracotta inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-semibold text-[#FAF8F5]"
+                className="btn-press btn-cyber inline-flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3.5 text-xs font-bold text-[#05080E]"
               >
                 <span>Cómo llegar</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
 
               <a
-                href="https://wa.me/525541208900"
+                href={GR_BUSINESS.whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#F3E9D2]/22 bg-[#13261F] px-5 py-3.5 text-xs font-semibold text-[#F3E9D2] hover:border-[#E85D3F]"
+                className="btn-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/20 bg-[#0C121D] px-5 py-3.5 text-xs font-semibold text-[#F8FAFC] hover:border-[#10B981] hover:text-[#10B981]"
               >
-                <MessageCircle className="h-4 w-4 text-[#34D399]" aria-hidden="true" />
-                <span>Escribir por WhatsApp</span>
+                <MessageCircle className="h-4 w-4 text-[#10B981]" aria-hidden="true" />
+                <span>WhatsApp Directo</span>
               </a>
             </div>
           </div>
 
-          {/* Right 7 columns: Real Embedded Google Maps */}
           <div className="lg:col-span-7">
-            <div className="relative h-80 w-full overflow-hidden rounded-[2rem] border border-[#F3E9D2]/15 bg-[#13261F] shadow-2xl lg:h-full lg:min-h-[430px]">
+            <div className="relative h-80 w-full overflow-hidden rounded-[2rem] border border-white/15 bg-[#0C121D] shadow-2xl lg:h-full lg:min-h-[430px]">
               <iframe
-                title="Ubicación real de AUREO Barber Club en Google Maps"
+                title="Ubicación de GR Studios Barbería en C.C. Caissa, El Viñedo, Valencia"
                 src={GOOGLE_MAPS_EMBED}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                className="h-full w-full border-0 grayscale-[25%] contrast-[1.06]"
+                className="h-full w-full border-0 grayscale-[20%] contrast-[1.08]"
                 allowFullScreen
               />
 
-              <div className="pointer-events-none absolute top-4 left-4 rounded-2xl border border-[#F3E9D2]/20 bg-[#0B1914]/90 px-4 py-2.5 shadow-xl backdrop-blur-md">
-                <p className="font-serif text-sm font-semibold text-[#FAF8F5]">AUREO Barber Club</p>
-                <p className="text-xs text-[#E85D3F]">Av. Presidente Masaryk 418 · Polanco</p>
+              <div className="pointer-events-none absolute top-4 left-4 rounded-2xl border border-white/20 bg-[#05080E]/92 px-4 py-2.5 shadow-xl backdrop-blur-md">
+                <p className="font-serif text-sm font-semibold text-[#F8FAFC]">
+                  {GR_BUSINESS.brand}
+                </p>
+                <p className="text-xs text-[#00E5FF]">
+                  {GR_BUSINESS.addressLine1} · Valencia
+                </p>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { BARBERS, SERVICES, TIME_SLOTS, getUpcomingDates } from '../data/aureoData';
+import { BARBERS, SERVICES, TIME_SLOTS, toLocalIsoDate } from '../data/grStudiosData';
 
 export type BookingStatus = 'confirmada' | 'completada' | 'cancelada';
 
@@ -62,19 +62,20 @@ interface BookingContextValue {
   resetDemoData: () => void;
 }
 
-const STORAGE_BOOKINGS = 'aureo_bookings_v1';
-const STORAGE_SLOTS = 'aureo_slots_v1';
-const STORAGE_BLOCKED = 'aureo_blocked_v1';
+const STORAGE_BOOKINGS = 'grstudios_bookings_v1';
+const STORAGE_SLOTS = 'grstudios_slots_v1';
+const STORAGE_BLOCKED = 'grstudios_blocked_v1';
 
 function buildSeedBookings(): BookingRecord[] {
-  const dates = getUpcomingDates(4);
-  const today = dates[0].iso;
-  const tomorrow = dates[1].iso;
+  const now = new Date();
+  const today = toLocalIsoDate(now);
+  const tomorrowDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const tomorrow = toLocalIsoDate(tomorrowDate);
 
   return [
     {
       id: 'seed-1',
-      code: 'AUR-4821',
+      code: 'GR-4821',
       serviceId: SERVICES[5].id,
       serviceName: SERVICES[5].name,
       servicePrice: SERVICES[5].price,
@@ -82,53 +83,53 @@ function buildSeedBookings(): BookingRecord[] {
       barberId: BARBERS[0].id,
       barberName: BARBERS[0].name,
       dateIso: today,
-      timeSlot: '11:00',
-      clientName: 'Sebastián Alcázar',
-      clientPhone: '+52 55 3812 4401',
-      clientEmail: 'sebastian.alcazar@correo.com',
-      notes: 'Prefiere acabado mate y café espresso al llegar.',
+      timeSlot: '20:00',
+      clientName: 'Carlos Mendoza',
+      clientPhone: '+58 414-3482910',
+      clientEmail: 'carlos.mendoza@correo.com',
+      notes: 'Vapor de ozono y acabado mate.',
       status: 'confirmada',
       createdAt: new Date().toISOString(),
     },
     {
       id: 'seed-2',
-      code: 'AUR-7194',
+      code: 'GR-7194',
       serviceId: SERVICES[1].id,
       serviceName: SERVICES[1].name,
       servicePrice: SERVICES[1].price,
       serviceDuration: SERVICES[1].duration,
-      barberId: BARBERS[2].id,
-      barberName: BARBERS[2].name,
+      barberId: BARBERS[1].id,
+      barberName: BARBERS[1].name,
       dateIso: today,
-      timeSlot: '15:00',
-      clientName: 'Alejandro Quiroga',
-      clientPhone: '+52 55 9104 2278',
-      clientEmail: 'a.quiroga@studio.mx',
+      timeSlot: '15:30',
+      clientName: 'Andrés Salcedo',
+      clientPhone: '+58 424-4910284',
+      clientEmail: 'andres.salcedo@mail.com',
       notes: 'Mid skin fade con textura arriba.',
       status: 'confirmada',
       createdAt: new Date().toISOString(),
     },
     {
       id: 'seed-3',
-      code: 'AUR-3056',
+      code: 'GR-3056',
       serviceId: SERVICES[3].id,
       serviceName: SERVICES[3].name,
       servicePrice: SERVICES[3].price,
       serviceDuration: SERVICES[3].duration,
-      barberId: BARBERS[1].id,
-      barberName: BARBERS[1].name,
+      barberId: BARBERS[2].id,
+      barberName: BARBERS[2].name,
       dateIso: today,
-      timeSlot: '18:00',
-      clientName: 'Fernando Villalobos',
-      clientPhone: '+52 55 6230 9811',
-      clientEmail: 'fvillalobos@mail.com',
-      notes: 'Piel sensible, usar tónico frío sin alcohol.',
+      timeSlot: '18:30',
+      clientName: 'Rafael Herrera',
+      clientPhone: '+58 412-8837104',
+      clientEmail: 'rherrera@valencia.ve',
+      notes: 'Piel sensible, tónico frío sin alcohol.',
       status: 'confirmada',
       createdAt: new Date().toISOString(),
     },
     {
       id: 'seed-4',
-      code: 'AUR-8840',
+      code: 'GR-8840',
       serviceId: SERVICES[2].id,
       serviceName: SERVICES[2].name,
       servicePrice: SERVICES[2].price,
@@ -136,11 +137,11 @@ function buildSeedBookings(): BookingRecord[] {
       barberId: BARBERS[0].id,
       barberName: BARBERS[0].name,
       dateIso: tomorrow,
-      timeSlot: '12:30',
-      clientName: 'Nicolás Ibarra',
-      clientPhone: '+52 55 4490 1283',
-      clientEmail: 'nicolas.ibarra@correo.com',
-      notes: 'Evento formal por la noche.',
+      timeSlot: '21:30',
+      clientName: 'Luis Miguel Páez',
+      clientPhone: '+58 424-4098123',
+      clientEmail: 'luisp@correo.com',
+      notes: 'Sesión nocturna después del trabajo.',
       status: 'confirmada',
       createdAt: new Date().toISOString(),
     },
@@ -148,14 +149,14 @@ function buildSeedBookings(): BookingRecord[] {
 }
 
 function buildSeedBlocked(): BlockedSlot[] {
-  const today = getUpcomingDates(2)[0].iso;
+  const today = toLocalIsoDate(new Date());
   return [
     {
       id: 'blk-seed-1',
       dateIso: today,
-      barberId: BARBERS[1].id,
-      timeSlot: '12:30',
-      reason: 'Mantenimiento de herramientas',
+      barberId: BARBERS[2].id,
+      timeSlot: '14:00',
+      reason: 'Pausa / Almuerzo',
     },
   ];
 }
@@ -260,7 +261,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
         error:
           availability.status === 'booked'
             ? 'Este bloque ya acaba de ser reservado. Por favor elige otro horario.'
-            : 'Este bloque fue cerrado por el salón. Selecciona otro horario.',
+            : 'Este bloque fue cerrado por el estudio. Selecciona otro horario.',
       };
     }
 
@@ -269,7 +270,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
 
     const record: BookingRecord = {
       id: `bk-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-      code: `AUR-${Math.floor(1000 + Math.random() * 9000)}`,
+      code: `GR-${Math.floor(1000 + Math.random() * 9000)}`,
       serviceId: service.id,
       serviceName: service.name,
       servicePrice: service.price,
@@ -301,7 +302,7 @@ export function BookingProvider({ children }: { children: ReactNode }) {
   const addTimeSlot = (rawTime: string) => {
     const cleaned = rawTime.trim();
     if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(cleaned)) {
-      return { ok: false, error: 'Usa formato válido 24h (ej. 09:30 o 21:00).' };
+      return { ok: false, error: 'Usa formato válido 24h (ej. 09:30 o 23:00).' };
     }
     if (timeSlots.includes(cleaned)) {
       return { ok: false, error: `El bloque ${cleaned} ya existe en la agenda.` };

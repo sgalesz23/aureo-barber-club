@@ -14,7 +14,7 @@ import { ReviewsSection } from './components/ReviewsSection';
 import { LocationSection } from './components/LocationSection';
 import { Footer } from './components/Footer';
 import { AdminDashboard } from './components/AdminDashboard';
-import type { BarberItem, ServiceItem } from './data/aureoData';
+import type { BarberItem, ServiceItem } from './data/grStudiosData';
 
 export function App() {
   const [adminView, setAdminView] = useState(false);
@@ -42,7 +42,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BookingProvider>
-        <div className="relative min-h-screen bg-[#0B1914] text-[#FAF8F5]">
+        <div className="relative min-h-screen bg-[#05080E] text-[#F8FAFC]">
           <ScrollProgress />
           <AmbientMesh />
 

@@ -5,19 +5,22 @@ import {
   CheckCircle2,
   Clock,
   Lock,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
   BARBERS,
+  GR_BUSINESS,
   SERVICES,
   formatIsoReadable,
   toLocalIsoDate,
   type BarberItem,
   type ServiceItem,
-} from '../data/aureoData';
+} from '../data/grStudiosData';
 import { type BookingRecord, useBookingStore } from '../context/BookingContext';
 import { MonthlyCalendar } from './MonthlyCalendar';
+import { GrLogoBadge } from './GrLogoBadge';
 
 interface LiveBookingSectionProps {
   preselectedService: ServiceItem | null;
@@ -46,7 +49,6 @@ export function LiveBookingSection({
   const [error, setError] = useState('');
   const [confirmedBooking, setConfirmedBooking] = useState<BookingRecord | null>(null);
 
-  // Sync external CTA clicks (e.g. "Reservar con Mateo", "Reservar Corte Signature")
   useEffect(() => {
     if (selectionVersion === 0) return;
     if (preselectedService) setSelectedServiceId(preselectedService.id);
@@ -55,7 +57,6 @@ export function LiveBookingSection({
     setError('');
   }, [selectionVersion, preselectedService, preselectedBarber]);
 
-  // Keep a valid available slot selected when date or barber changes
   useEffect(() => {
     if (
       selectedTime &&
@@ -115,22 +116,21 @@ export function LiveBookingSection({
   return (
     <section
       id="reservar"
-      className="relative z-10 scroll-mt-20 overflow-hidden border-t border-[#F3E9D2]/12 bg-[#07120E] px-4 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 scroll-mt-20 overflow-hidden border-t border-white/10 bg-[#04070D] px-4 py-24 sm:px-8 sm:py-32"
     >
-      {/* Atmospheric low-opacity photo backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
         <img
           src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80"
           alt=""
           loading="lazy"
-          className="h-full w-full object-cover opacity-20 saturate-75"
+          className="h-full w-full object-cover opacity-15 saturate-50"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#07120E]/95 via-[#0B1914]/88 to-[#13261F]/90" />
-        <div className="noise-bg absolute inset-0" />
+        <div className="cyber-grid absolute inset-0 opacity-65" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#04070D]/95 via-[#05080E]/88 to-[#0C121D]/92" />
       </div>
 
       <div className="relative z-10 mx-auto grid max-w-7xl items-start gap-12 lg:grid-cols-12 lg:gap-14">
-        {/* Left column: Headline + Trust Bullets */}
+        {/* Left column */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -138,114 +138,139 @@ export function LiveBookingSection({
           transition={{ duration: 0.55, ease: EASE_OUT }}
           className="lg:sticky lg:top-28 lg:col-span-5"
         >
-          <h2 className="font-serif text-3xl leading-[1.1] font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-            Tu corte y tu horario,{' '}
-            <span className="italic font-normal text-[#E85D3F]">directo en el calendario</span>
+          <h2 className="font-serif text-3xl leading-[1.08] font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
+            Agenda tu turno{' '}
+            <span className="italic text-[#00E5FF]">directo en el calendario</span>
           </h2>
 
-          <p className="mt-5 text-base leading-relaxed text-[#9DB2A8]">
-            Navega por los meses completos, revisa qué bloques están disponibles u ocupados en
-            tiempo real y confirma tu cita desde aquí sin pasos intermedios.
+          <p className="mt-5 text-base leading-relaxed text-[#94A3B8]">
+            Navega por los meses completos, revisa bloques disponibles u ocupados en tiempo real
+            entre las 9:00 a.m. y las 12:00 a.m., y genera tu ticket digital de reserva.
           </p>
 
-          <div className="mt-9 space-y-5 border-t border-[#F3E9D2]/12 pt-8">
+          <div className="mt-9 space-y-5 border-t border-white/12 pt-8">
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#E85D3F]/15 text-[#E85D3F]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#00E5FF]/15 text-[#00E5FF]">
                 <Calendar className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-[#FAF8F5]">
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">
                   Calendario mensual completo
                 </h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Consulta cualquier fecha del mes actual o los próximos meses con cupos al día.
+                <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+                  Consulta cualquier día del mes actual o meses futuros con cupos actualizados.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#34D399]/15 text-[#34D399]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#10B981]/15 text-[#10B981]">
                 <ShieldCheck className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-[#FAF8F5]">Cero dobles reservas</h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Al confirmar tu cita, el bloque pasa automáticamente a ocupado en el calendario.
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">Cero dobles reservas</h3>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+                  Cada cita confirmada bloquea el horario al instante en el calendario público.
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3.5">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#F3E9D2]/15 text-[#F3E9D2]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#7C5CFF]/20 text-[#C4B5FD]">
                 <Sparkles className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h3 className="text-sm font-semibold text-[#FAF8F5]">
-                  Confirmación inmediata con código
+                <h3 className="text-sm font-semibold text-[#F8FAFC]">
+                  Ticket Digital GR Studios
                 </h3>
-                <p className="mt-0.5 text-xs leading-relaxed text-[#9DB2A8]">
-                  Obtén tu código al instante y queda registrado en nuestro panel de recepción.
+                <p className="mt-0.5 text-xs leading-relaxed text-[#94A3B8]">
+                  Recibe tu pase con código único y opción directa de confirmar por WhatsApp.
                 </p>
               </div>
             </div>
           </div>
         </motion.div>
 
-        {/* Right column: Frosted Full Monthly Calendar & Booking Form */}
+        {/* Right column: Full Calendar & Booking / Digital Ticket */}
         <div className="lg:col-span-7">
-          <div className="glass-panel rounded-[2rem] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.6)] sm:p-8">
+          <div className="glass-panel rounded-[2rem] p-6 shadow-[0_30px_80px_rgba(0,0,0,0.75)] sm:p-8">
             {confirmedBooking ? (
-              <div className="py-6 text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-[#34D399]/40 bg-[#34D399]/15 text-[#34D399]">
-                  <CheckCircle2 className="h-8 w-8" aria-hidden="true" />
-                </div>
-                <h3 className="mt-5 font-serif text-3xl font-semibold text-[#FAF8F5]">
-                  ¡Cita reservada, {confirmedBooking.clientName}!
-                </h3>
-                <p className="mt-2 text-sm text-[#9DB2A8]">
-                  Tu bloque horario ya quedó marcado como ocupado en el calendario.
-                </p>
+              <div className="py-4 text-center">
+                <div className="mx-auto flex max-w-md flex-col items-center rounded-[2rem] border border-[#00E5FF]/35 bg-[#05080E]/90 p-6 shadow-[0_0_50px_rgba(0,229,255,0.14)]">
+                  <GrLogoBadge size="md" />
+                  <div className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#10B981]/15 px-3 py-1 font-mono text-xs font-semibold text-[#10B981]">
+                    <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    TICKET DIGITAL CONFIRMADO
+                  </div>
 
-                <div className="mx-auto mt-6 max-w-md space-y-2.5 rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 p-5 text-left text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-[#9DB2A8]">Código</span>
-                    <span className="font-semibold text-[#E85D3F] tabular-nums">
-                      {confirmedBooking.code}
-                    </span>
+                  <h3 className="mt-4 font-serif text-2xl font-semibold text-[#F8FAFC]">
+                    ¡Te esperamos, {confirmedBooking.clientName}!
+                  </h3>
+                  <p className="mt-1 text-xs text-[#94A3B8]">
+                    {GR_BUSINESS.addressLine1} · {GR_BUSINESS.city}
+                  </p>
+
+                  <div className="mt-6 w-full space-y-2.5 border-y border-dashed border-white/15 py-5 text-left text-sm">
+                    <div className="flex justify-between">
+                      <span className="text-[#94A3B8]">Pase N°</span>
+                      <span className="font-mono font-bold text-[#00E5FF] tabular-nums">
+                        {confirmedBooking.code}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[#94A3B8]">Servicio</span>
+                      <span className="font-medium text-[#F8FAFC]">
+                        {confirmedBooking.serviceName}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[#94A3B8]">Expert Barber</span>
+                      <span className="font-medium text-[#F8FAFC]">
+                        {confirmedBooking.barberName}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-[#94A3B8]">Fecha y Hora</span>
+                      <span className="font-mono font-medium text-[#F8FAFC] tabular-nums">
+                        {formatIsoReadable(confirmedBooking.dateIso)} · {confirmedBooking.timeSlot}
+                      </span>
+                    </div>
+                    <div className="flex justify-between pt-1">
+                      <span className="text-[#94A3B8]">Total estimado</span>
+                      <span className="font-serif text-xl font-bold text-[#00E5FF] tabular-nums">
+                        ${confirmedBooking.servicePrice}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#9DB2A8]">Servicio</span>
-                    <span className="font-medium text-[#FAF8F5]">
-                      {confirmedBooking.serviceName}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#9DB2A8]">Barbero</span>
-                    <span className="font-medium text-[#FAF8F5]">
-                      {confirmedBooking.barberName}
-                    </span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-[#9DB2A8]">Fecha y Hora</span>
-                    <span className="font-medium text-[#FAF8F5] tabular-nums">
-                      {formatIsoReadable(confirmedBooking.dateIso)} · {confirmedBooking.timeSlot}
-                    </span>
+
+                  <div className="mt-6 flex w-full flex-col gap-2.5 sm:flex-row">
+                    <a
+                      href={`${GR_BUSINESS.whatsappUrl}?text=${encodeURIComponent(
+                        `Hola GR Studios! Acabo de agendar mi cita (${confirmedBooking.code}) para ${confirmedBooking.serviceName} con ${confirmedBooking.barberName} el ${confirmedBooking.dateIso} a las ${confirmedBooking.timeSlot}. Nombre: ${confirmedBooking.clientName}`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn-press inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#10B981]/40 bg-[#10B981]/15 px-5 py-3 text-xs font-semibold text-[#10B981] hover:bg-[#10B981] hover:text-[#05080E]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Enviar por WhatsApp</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={() => setConfirmedBooking(null)}
+                      className="btn-press btn-cyber flex-1 cursor-pointer rounded-full px-5 py-3 text-xs font-bold text-[#05080E]"
+                    >
+                      Hacer otra reserva
+                    </button>
                   </div>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setConfirmedBooking(null)}
-                  className="btn-press btn-terracotta mt-7 cursor-pointer rounded-full px-7 py-3.5 text-xs font-semibold text-[#FAF8F5]"
-                >
-                  Hacer otra reserva
-                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-7">
                 {/* 1. Service */}
                 <div>
-                  <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
+                  <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-[#00E5FF] uppercase">
                     1 · Elige tu servicio
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-2">
@@ -258,17 +283,19 @@ export function LiveBookingSection({
                           onClick={() => setSelectedServiceId(service.id)}
                           className={`btn-press flex cursor-pointer items-center justify-between rounded-2xl border px-4 py-3 text-left transition-colors ${
                             active
-                              ? 'border-[#E85D3F] bg-[#E85D3F]/18'
-                              : 'border-[#F3E9D2]/12 bg-[#0B1914]/60 hover:border-[#F3E9D2]/30'
+                              ? 'border-[#00E5FF] bg-[#00E5FF]/15'
+                              : 'border-white/10 bg-[#05080E]/70 hover:border-white/25'
                           }`}
                         >
                           <div className="pr-2">
-                            <p className="font-serif text-sm font-semibold text-[#FAF8F5]">
+                            <p className="font-serif text-base font-semibold text-[#F8FAFC]">
                               {service.name}
                             </p>
-                            <p className="text-[11px] text-[#9DB2A8]">{service.duration}</p>
+                            <p className="font-mono text-[11px] text-[#94A3B8]">
+                              {service.duration}
+                            </p>
                           </div>
-                          <span className="font-serif text-base font-semibold text-[#F3E9D2] tabular-nums">
+                          <span className="font-serif text-lg font-bold text-[#00E5FF] tabular-nums">
                             ${service.price}
                           </span>
                         </button>
@@ -277,10 +304,10 @@ export function LiveBookingSection({
                   </div>
                 </div>
 
-                {/* 2. Master Barber */}
+                {/* 2. Expert Barber */}
                 <div>
-                  <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
-                    2 · Master Barber
+                  <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-[#00E5FF] uppercase">
+                    2 · Expert Barber
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-3">
                     {BARBERS.map((barber) => {
@@ -293,8 +320,8 @@ export function LiveBookingSection({
                           onClick={() => setSelectedBarberId(barber.id)}
                           className={`btn-press flex cursor-pointer items-center gap-3 rounded-2xl border p-3 text-left transition-colors ${
                             active
-                              ? 'border-[#E85D3F] bg-[#E85D3F]/18'
-                              : 'border-[#F3E9D2]/12 bg-[#0B1914]/60 hover:border-[#F3E9D2]/30'
+                              ? 'border-[#00E5FF] bg-[#00E5FF]/15'
+                              : 'border-white/10 bg-[#05080E]/70 hover:border-white/25'
                           }`}
                         >
                           <img
@@ -303,10 +330,12 @@ export function LiveBookingSection({
                             className="h-10 w-10 rounded-full object-cover object-top"
                           />
                           <div>
-                            <p className="font-serif text-sm font-semibold text-[#FAF8F5]">
+                            <p className="font-serif text-sm font-semibold text-[#F8FAFC]">
                               {barber.name.split(' ')[0]}
                             </p>
-                            <p className="text-[11px] text-[#34D399] tabular-nums">{free} libres</p>
+                            <p className="font-mono text-[11px] text-[#10B981] tabular-nums">
+                              {free} libres
+                            </p>
                           </div>
                         </button>
                       );
@@ -317,10 +346,12 @@ export function LiveBookingSection({
                 {/* 3. Full Monthly Calendar */}
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
+                    <p className="font-mono text-xs font-semibold tracking-[0.18em] text-[#00E5FF] uppercase">
                       3 · Selecciona el día en el calendario
                     </p>
-                    <span className="text-xs font-medium text-[#E85D3F]">{readableDate}</span>
+                    <span className="font-mono text-xs font-medium text-[#F8FAFC]">
+                      {readableDate}
+                    </span>
                   </div>
 
                   <MonthlyCalendar
@@ -330,27 +361,27 @@ export function LiveBookingSection({
                   />
                 </div>
 
-                {/* 4. Time Blocks (Available vs Occupied vs Blocked) */}
+                {/* 4. Time Blocks */}
                 <div>
                   <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
-                      <Clock className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+                    <p className="flex items-center gap-1.5 font-mono text-xs font-semibold tracking-[0.18em] text-[#00E5FF] uppercase">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>4 · Bloques de horario ({readableDate})</span>
                     </p>
-                    <div className="flex items-center gap-3 text-[11px] text-[#9DB2A8]">
+                    <div className="flex items-center gap-3 text-[11px] text-[#94A3B8]">
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-[#34D399]" /> Libre
+                        <span className="h-2 w-2 rounded-full bg-[#10B981]" /> Libre
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-[#E85D3F]" /> Ocupado
+                        <span className="h-2 w-2 rounded-full bg-[#F43F5E]" /> Ocupado
                       </span>
                       <span className="inline-flex items-center gap-1">
-                        <span className="h-2 w-2 rounded-full bg-[#F3E9D2]/35" /> Bloqueado
+                        <span className="h-2 w-2 rounded-full bg-white/30" /> Bloqueado
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-5">
                     {timeSlots.map((slot) => {
                       const info = getSlotAvailability(selectedDate, selectedBarberId, slot);
                       const isAvailable = info.status === 'available';
@@ -363,30 +394,27 @@ export function LiveBookingSection({
                           type="button"
                           disabled={!isAvailable}
                           onClick={() => setSelectedTime(slot)}
-                          className={`flex items-center justify-between rounded-2xl border px-3.5 py-2.5 text-xs font-semibold tabular-nums transition-colors ${
+                          className={`flex items-center justify-between rounded-2xl border px-3 py-2.5 font-mono text-xs font-semibold tabular-nums transition-colors ${
                             active
-                              ? 'btn-press cursor-pointer border-[#E85D3F] bg-[#E85D3F] text-[#FAF8F5] shadow-[0_8px_20px_rgba(232,93,63,0.35)]'
+                              ? 'btn-press cursor-pointer border-[#00E5FF] bg-[#00E5FF] text-[#05080E] shadow-[0_8px_22px_rgba(0,229,255,0.4)]'
                               : isAvailable
-                                ? 'btn-press cursor-pointer border-[#F3E9D2]/15 bg-[#0B1914]/75 text-[#FAF8F5] hover:border-[#34D399]'
+                                ? 'btn-press cursor-pointer border-white/12 bg-[#05080E]/80 text-[#F8FAFC] hover:border-[#00E5FF]/60'
                                 : isBooked
-                                  ? 'cursor-not-allowed border-[#E85D3F]/25 bg-[#E85D3F]/10 text-[#E85D3F]/80'
-                                  : 'cursor-not-allowed border-[#F3E9D2]/8 bg-[#0B1914]/35 text-[#9DB2A8]/55'
+                                  ? 'cursor-not-allowed border-[#F43F5E]/30 bg-[#F43F5E]/10 text-[#F43F5E]/85'
+                                  : 'cursor-not-allowed border-white/5 bg-[#05080E]/35 text-[#94A3B8]/45'
                           }`}
                         >
                           <span className={!isAvailable ? 'line-through' : ''}>{slot}</span>
                           {isAvailable ? (
                             <span
-                              className={`text-[10px] ${
-                                active ? 'text-[#FAF8F5]' : 'text-[#34D399]'
+                              className={`text-[9px] ${
+                                active ? 'text-[#05080E]' : 'text-[#10B981]'
                               }`}
                             >
                               Libre
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 text-[10px]">
-                              <Lock className="h-3 w-3" aria-hidden="true" />
-                              {isBooked ? 'Ocupado' : 'Cerrado'}
-                            </span>
+                            <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />
                           )}
                         </button>
                       );
@@ -396,7 +424,7 @@ export function LiveBookingSection({
 
                 {/* 5. Client Data */}
                 <div>
-                  <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
+                  <p className="mb-3 font-mono text-xs font-semibold tracking-[0.18em] text-[#00E5FF] uppercase">
                     5 · Tus datos
                   </p>
                   <div className="grid gap-3 sm:grid-cols-2">
@@ -406,16 +434,16 @@ export function LiveBookingSection({
                       onChange={(e) => setClientName(e.target.value)}
                       placeholder="Nombre completo *"
                       aria-label="Nombre completo"
-                      className="rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 px-4 py-3 text-sm text-[#FAF8F5] placeholder:text-[#9DB2A8]/60 focus:border-[#E85D3F] focus:outline-none"
+                      className="rounded-2xl border border-white/15 bg-[#05080E]/85 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
                     />
                     <input
                       type="tel"
                       inputMode="tel"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      placeholder="Teléfono / WhatsApp *"
+                      placeholder="WhatsApp (ej. +58 424-0000000) *"
                       aria-label="Teléfono o WhatsApp"
-                      className="rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 px-4 py-3 text-sm text-[#FAF8F5] placeholder:text-[#9DB2A8]/60 focus:border-[#E85D3F] focus:outline-none"
+                      className="rounded-2xl border border-white/15 bg-[#05080E]/85 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
                     />
                     <input
                       type="email"
@@ -423,7 +451,7 @@ export function LiveBookingSection({
                       onChange={(e) => setClientEmail(e.target.value)}
                       placeholder="Correo electrónico (opcional)"
                       aria-label="Correo electrónico"
-                      className="rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 px-4 py-3 text-sm text-[#FAF8F5] placeholder:text-[#9DB2A8]/60 focus:border-[#E85D3F] focus:outline-none"
+                      className="rounded-2xl border border-white/15 bg-[#05080E]/85 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
                     />
                     <input
                       type="text"
@@ -431,28 +459,27 @@ export function LiveBookingSection({
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Notas o estilo deseado (opcional)"
                       aria-label="Notas"
-                      className="rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/80 px-4 py-3 text-sm text-[#FAF8F5] placeholder:text-[#9DB2A8]/60 focus:border-[#E85D3F] focus:outline-none"
+                      className="rounded-2xl border border-white/15 bg-[#05080E]/85 px-4 py-3 text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {error && (
-                  <p role="alert" className="text-xs font-medium text-[#F47458]">
+                  <p role="alert" className="text-xs font-medium text-[#F43F5E]">
                     {error}
                   </p>
                 )}
 
-                {/* Live Estimated Summary & Submit */}
-                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#F3E9D2]/15 bg-[#0B1914]/85 p-5 sm:flex-row sm:items-center">
+                <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/12 bg-[#05080E]/90 p-5 sm:flex-row sm:items-center">
                   <div>
-                    <p className="text-[11px] font-semibold tracking-wider text-[#9DB2A8] uppercase">
-                      Resumen de reserva
+                    <p className="font-mono text-[10px] font-semibold tracking-wider text-[#94A3B8] uppercase">
+                      Resumen del pase
                     </p>
-                    <p className="mt-1 font-serif text-lg font-medium text-[#FAF8F5]">
+                    <p className="mt-1 font-serif text-lg font-semibold text-[#F8FAFC]">
                       {activeService.name} ·{' '}
-                      <span className="text-[#F3E9D2] tabular-nums">${activeService.price}</span>
+                      <span className="text-[#00E5FF] tabular-nums">${activeService.price}</span>
                     </p>
-                    <p className="text-xs text-[#9DB2A8] tabular-nums">
+                    <p className="text-xs text-[#94A3B8] tabular-nums">
                       {activeBarber.name} · {readableDate}{' '}
                       {selectedTime ? `a las ${selectedTime}` : '(sin bloque libre)'}
                     </p>
@@ -461,9 +488,9 @@ export function LiveBookingSection({
                   <button
                     type="submit"
                     disabled={!selectedTime}
-                    className="btn-press btn-terracotta cursor-pointer rounded-full px-7 py-3.5 text-sm font-semibold text-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="btn-press btn-cyber cursor-pointer rounded-full px-7 py-3.5 text-sm font-bold text-[#05080E] disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    Confirmar Reserva →
+                    Confirmar Cita →
                   </button>
                 </div>
               </form>

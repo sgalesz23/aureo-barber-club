@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue } from 'motion/react';
 import { ChevronLeft, ChevronRight, MoveHorizontal, Quote, Star } from 'lucide-react';
-import { REVIEWS } from '../data/aureoData';
+import { REVIEWS } from '../data/grStudiosData';
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
@@ -16,38 +16,33 @@ export function ReviewsSection() {
   return (
     <section
       id="resenas"
-      className="relative z-10 border-t border-[#F3E9D2]/10 bg-[#0E2019]/75 px-4 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 border-t border-white/10 bg-[#080D16]/85 px-4 py-24 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-7xl">
-        {/* Top split inspired by Paulina Mar's #resenas */}
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-              Lo que se llevan{' '}
-              <span className="italic font-normal text-[#E85D3F]">después de cada visita</span>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
+              Clientes en <span className="italic text-[#00E5FF]">El Viñedo</span>
             </h2>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="font-serif text-5xl font-semibold text-[#FAF8F5] tabular-nums">
-              4.9
-            </span>
+            <span className="font-serif text-5xl font-bold text-[#F8FAFC] tabular-nums">4.9</span>
             <div>
               <div className="flex items-center gap-1" aria-label="4.9 de 5 estrellas">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-4 w-4 fill-[#E85D3F] text-[#E85D3F]"
+                    className="h-4 w-4 fill-[#00E5FF] text-[#00E5FF]"
                     aria-hidden="true"
                   />
                 ))}
               </div>
-              <p className="mt-1 text-xs font-medium text-[#9DB2A8]">de 5 estrellas en Google</p>
+              <p className="mt-1 text-xs font-medium text-[#94A3B8]">de 5 estrellas en Valencia</p>
             </div>
           </div>
         </div>
 
-        {/* Desktop 4-Column Alternating Grid (inspired by Paulina Mar) */}
         <div className="mt-12 hidden gap-6 sm:grid-cols-2 lg:grid lg:grid-cols-4">
           {REVIEWS.map((review, idx) => {
             const isAlt = idx % 2 === 1;
@@ -56,16 +51,16 @@ export function ReviewsSection() {
                 key={review.id}
                 className={`flex flex-col justify-between rounded-[2rem] border p-7 transition-transform duration-300 hover:-translate-y-1 ${
                   isAlt
-                    ? 'border-[#E85D3F]/25 bg-[#07110D] text-[#FAF8F5]'
-                    : 'border-[#F3E9D2]/12 bg-[#13261F]/90 text-[#FAF8F5]'
+                    ? 'border-[#00E5FF]/25 bg-[#05080E] text-[#F8FAFC]'
+                    : 'border-white/12 bg-[#0C121D]/90 text-[#F8FAFC]'
                 }`}
               >
                 <div>
                   <div
                     className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
                       isAlt
-                        ? 'bg-[#E85D3F]/18 text-[#E85D3F]'
-                        : 'bg-[#F3E9D2]/12 text-[#F3E9D2]'
+                        ? 'bg-[#00E5FF]/15 text-[#00E5FF]'
+                        : 'bg-[#7C5CFF]/20 text-[#C4B5FD]'
                     }`}
                   >
                     <Quote className="h-5 w-5" aria-hidden="true" />
@@ -75,34 +70,34 @@ export function ReviewsSection() {
                     {Array.from({ length: review.rating }).map((_, s) => (
                       <Star
                         key={s}
-                        className="h-3.5 w-3.5 fill-[#E85D3F] text-[#E85D3F]"
+                        className="h-3.5 w-3.5 fill-[#00E5FF] text-[#00E5FF]"
                         aria-hidden="true"
                       />
                     ))}
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#FAF8F5]/90">
+                  <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
 
-                <div className="mt-6 border-t border-[#F3E9D2]/10 pt-4">
-                  <p className="font-serif text-base font-medium text-[#FAF8F5]">{review.author}</p>
-                  <p className="mt-0.5 text-xs text-[#E85D3F]">{review.service}</p>
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  <p className="font-serif text-lg font-semibold text-[#F8FAFC]">{review.author}</p>
+                  <p className="mt-0.5 text-xs text-[#00E5FF]">{review.service}</p>
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* Draggable Mobile / Tablet Carousel with 1:1 Gesture Tracking */}
+        {/* Draggable Mobile / Tablet Carousel */}
         <div className="mt-10 lg:hidden">
-          <div className="mb-3 flex items-center justify-between text-xs text-[#9DB2A8]">
+          <div className="mb-3 flex items-center justify-between text-xs text-[#94A3B8]">
             <span className="inline-flex items-center gap-1.5">
-              <MoveHorizontal className="h-3.5 w-3.5 text-[#E85D3F]" aria-hidden="true" />
+              <MoveHorizontal className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
               Desliza para leer más reseñas
             </span>
-            <span className="tabular-nums">
+            <span className="font-mono tabular-nums">
               {activeIdx + 1} / {REVIEWS.length}
             </span>
           </div>
@@ -136,23 +131,23 @@ export function ReviewsSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -18 }}
                 transition={{ duration: 0.24, ease: EASE_OUT }}
-                className="cursor-grab rounded-[2rem] border border-[#F3E9D2]/15 bg-[#13261F]/90 p-6 active:cursor-grabbing"
+                className="cursor-grab rounded-[2rem] border border-white/15 bg-[#0C121D] p-6 active:cursor-grabbing"
               >
                 <div className="flex items-center gap-1">
                   {Array.from({ length: REVIEWS[activeIdx].rating }).map((_, s) => (
                     <Star
                       key={s}
-                      className="h-4 w-4 fill-[#E85D3F] text-[#E85D3F]"
+                      className="h-4 w-4 fill-[#00E5FF] text-[#00E5FF]"
                       aria-hidden="true"
                     />
                   ))}
                 </div>
-                <p className="mt-4 font-serif text-lg leading-relaxed text-[#FAF8F5]">
+                <p className="mt-4 font-serif text-xl leading-relaxed text-[#F8FAFC]">
                   &ldquo;{REVIEWS[activeIdx].quote}&rdquo;
                 </p>
-                <div className="mt-5 flex items-center justify-between border-t border-[#F3E9D2]/10 pt-4 text-xs">
-                  <span className="font-semibold text-[#FAF8F5]">{REVIEWS[activeIdx].author}</span>
-                  <span className="text-[#E85D3F]">{REVIEWS[activeIdx].service}</span>
+                <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
+                  <span className="font-semibold text-[#F8FAFC]">{REVIEWS[activeIdx].author}</span>
+                  <span className="text-[#00E5FF]">{REVIEWS[activeIdx].service}</span>
                 </div>
               </motion.article>
             </AnimatePresence>
@@ -163,7 +158,7 @@ export function ReviewsSection() {
               type="button"
               onClick={() => goReview(activeIdx - 1)}
               aria-label="Reseña anterior"
-              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F3E9D2]/15 bg-[#13261F] text-[#FAF8F5]"
+              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -171,7 +166,7 @@ export function ReviewsSection() {
               type="button"
               onClick={() => goReview(activeIdx + 1)}
               aria-label="Siguiente reseña"
-              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#F3E9D2]/15 bg-[#13261F] text-[#FAF8F5]"
+              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
