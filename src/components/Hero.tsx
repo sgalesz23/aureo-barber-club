@@ -81,9 +81,7 @@ export function Hero({ onOpenBooking }: HeroProps) {
               className="font-serif text-[2.7rem] leading-[1.02] font-semibold tracking-[-0.02em] text-balance text-[#F8FAFC] sm:text-6xl lg:text-[4.8rem]"
             >
               GR Studios{' '}
-              <span className="bg-gradient-to-r from-[#00E5FF] via-[#38BDF8] to-[#A78BFA] bg-clip-text italic text-transparent">
-                Barbería
-              </span>
+              <span className="italic text-[#00E5FF]">Barbería</span>
             </motion.h1>
 
             <motion.p
