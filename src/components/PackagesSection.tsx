@@ -48,7 +48,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
         >
           <div className="max-w-2xl">
             <h2 className="font-serif text-3xl font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-              Rituales diseñados{' '}
+              Paquetes pensados{' '}
               <span className="italic font-normal text-[#E85D3F]">para cada ocasión</span>
             </h2>
           </div>
@@ -116,7 +116,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
                       onClick={() => handleBookPackage(pkg)}
                       className="btn-press btn-terracotta flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-4 py-3 text-xs font-semibold text-[#FAF8F5]"
                     >
-                      <span>Reservar este ritual</span>
+                      <span>Reservar este paquete</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
 
@@ -136,7 +136,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
         </div>
       </div>
 
-      {/* Ritual Detail Sheet / Modal */}
+      {/* Package Detail Sheet / Modal */}
       <AnimatePresence>
         {detailPkg && (
           <div
@@ -164,7 +164,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
               <button
                 type="button"
                 onClick={() => setDetailPkg(null)}
-                aria-label="Cerrar detalles del ritual"
+                aria-label="Cerrar detalles del paquete"
                 className="btn-press absolute top-4 right-4 z-20 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#F3E9D2]/20 bg-[#0B1914]/80 text-[#FAF8F5] backdrop-blur-md hover:border-[#E85D3F]"
               >
                 <X className="h-4 w-4" />
@@ -201,7 +201,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
                 <div className="mt-6 space-y-5 border-t border-[#F3E9D2]/12 pt-5">
                   <div>
                     <h4 className="text-xs font-semibold tracking-wider text-[#F3E9D2] uppercase">
-                      Qué incluye este ritual
+                      Qué incluye este paquete
                     </h4>
                     <ul className="mt-3 space-y-2">
                       {detailPkg.details.incluye.map((line) => (
@@ -241,7 +241,7 @@ export function PackagesSection({ onBookService }: PackagesSectionProps) {
                   onClick={() => handleBookPackage(detailPkg)}
                   className="btn-press btn-terracotta cursor-pointer rounded-full px-6 py-3 text-xs font-semibold text-[#FAF8F5]"
                 >
-                  Reservar este ritual →
+                  Reservar este paquete →
                 </button>
               </div>
             </motion.div>

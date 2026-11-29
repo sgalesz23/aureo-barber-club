@@ -59,7 +59,7 @@ export function Hero({ onOpenBooking }: HeroProps) {
             >
               Precisión en cada corte.{' '}
               <span className="italic font-normal text-[#F3E9D2]">
-                Ritual en cada visita.
+                Carácter en cada detalle.
               </span>
             </motion.h1>
 
@@ -88,7 +88,7 @@ export function Hero({ onOpenBooking }: HeroProps) {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 group-hover:translate-x-full"
                 />
-                <span className="relative z-10">Ver Rituales</span>
+                <span className="relative z-10">Ver Paquetes</span>
                 <ArrowRight
                   className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -130,7 +130,7 @@ export function Hero({ onOpenBooking }: HeroProps) {
                 <p className="mt-1 text-xs font-semibold text-[#FAF8F5]">
                   4.9/5 · Excelencia en Barbería
                 </p>
-                <p className="text-[11px] text-[#9DB2A8]">Precisión · Ritual · Hospitalidad</p>
+                <p className="text-[11px] text-[#9DB2A8]">Precisión · Estilo · Hospitalidad</p>
               </div>
             </div>
           </motion.div>

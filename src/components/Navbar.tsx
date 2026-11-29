@@ -11,7 +11,7 @@ const NAV_LINKS = [
   { href: '#inicio', id: 'inicio', label: 'Inicio' },
   { href: '#experiencia', id: 'experiencia', label: 'Experiencia' },
   { href: '#barberos', id: 'barberos', label: 'Barberos' },
-  { href: '#paquetes', id: 'paquetes', label: 'Rituales' },
+  { href: '#paquetes', id: 'paquetes', label: 'Paquetes' },
   { href: '#servicios', id: 'servicios', label: 'Carta' },
   { href: '#galeria', id: 'galeria', label: 'Galería' },
   { href: '#reservar', id: 'reservar', label: 'Agenda' },

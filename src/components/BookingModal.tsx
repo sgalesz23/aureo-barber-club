@@ -202,7 +202,7 @@ export function BookingModal({
                       id="booking-modal-title"
                       className="font-serif text-xl font-semibold text-[#FAF8F5]"
                     >
-                      {step === 4 ? '¡Reserva Confirmada!' : 'Agenda tu Ritual'}
+                      {step === 4 ? '¡Reserva Confirmada!' : 'Agenda tu Cita'}
                     </h2>
                     {step < 4 && (
                       <p className="text-xs text-[#9DB2A8] tabular-nums">
@@ -599,7 +599,7 @@ export function BookingModal({
                         </span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-[#9DB2A8]">Ritual</span>
+                        <span className="text-[#9DB2A8]">Servicio</span>
                         <span className="font-medium text-[#FAF8F5]">{selectedService.name}</span>
                       </div>
                       <div className="flex justify-between">

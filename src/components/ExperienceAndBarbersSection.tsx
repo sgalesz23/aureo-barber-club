@@ -145,7 +145,7 @@ export function ExperienceAndBarbersSection({ onBookBarber }: ExperienceAndBarbe
               productos botánicos pensados para cuidar el cabello y la piel sin prisas.
             </p>
             <p className="mt-4 text-base leading-relaxed text-[#9DB2A8]">
-              Desde un degradado milimétrico hasta un ritual de vapor de ozono y navaja libre,
+              Desde un degradado milimétrico hasta una sesión de vapor de ozono y navaja libre,
               trabajamos con agenda puntual para dedicarte atención real de principio a fin.
             </p>
 

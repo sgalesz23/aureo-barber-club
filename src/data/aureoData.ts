@@ -65,7 +65,7 @@ export interface ReviewItem {
 
 export const MARQUEE_ITEMS = [
   'CORTE SIGNATURE',
-  'RITUAL DE NAVAJA',
+  'AFEITADO CLÁSICO',
   'TOALLA CALIENTE',
   'ESTILO URBANO',
   'VAPOR DE OZONO',
@@ -126,14 +126,14 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'corte-barba-ritual',
-    name: 'Corte & Barba Ritual',
+    name: 'Corte & Barba Clásico',
     category: 'cortes',
     categoryLabel: 'Cortes',
     price: 40,
     duration: '75 min',
     badge: 'Favorito del club',
     description:
-      'La experiencia completa de autor: corte a medida combinado con diseño de barba, doble toalla caliente y bálsamo.',
+      'La combinación insignia de la casa: corte a medida con diseño de barba, doble toalla caliente y bálsamo hidratante.',
     includes: ['Corte completo', 'Toalla caliente aromática', 'Bálsamo de sándalo y cedro'],
   },
   {
@@ -160,7 +160,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'ritual-aureo-completo',
-    name: 'Ritual Aureo Completo',
+    name: 'Experiencia Aureo VIP',
     category: 'vip',
     categoryLabel: 'Experiencias VIP',
     price: 55,
@@ -182,7 +182,7 @@ export const SERVICE_TABS: { id: 'todos' | ServiceCategory; label: string }[] = 
 export const PACKAGES: PackageItem[] = [
   {
     id: 'pkg-1',
-    tag: 'RITUAL 01',
+    tag: 'PAQUETE 01',
     serviceId: 'corte-signature',
     title: 'Corte Signature',
     subtitle: 'Sastrería capilar clásica y contemporánea con lavado y styling mate.',
@@ -207,7 +207,7 @@ export const PACKAGES: PackageItem[] = [
   },
   {
     id: 'pkg-2',
-    tag: 'RITUAL 02',
+    tag: 'PAQUETE 02',
     serviceId: 'skin-fade',
     title: 'Skin Fade Urbano',
     subtitle: 'Degradado milimétrico a navaja con textura superior limpia.',
@@ -232,9 +232,9 @@ export const PACKAGES: PackageItem[] = [
   },
   {
     id: 'pkg-3',
-    tag: 'RITUAL 03',
+    tag: 'PAQUETE 03',
     serviceId: 'corte-barba-ritual',
-    title: 'Corte & Barba Ritual',
+    title: 'Corte & Barba Clásico',
     subtitle: 'Nuestro combo insignia con doble toalla caliente y perfilado a navaja.',
     price: 40,
     duration: '75 min',
@@ -257,10 +257,10 @@ export const PACKAGES: PackageItem[] = [
   },
   {
     id: 'pkg-4',
-    tag: 'RITUAL 04',
+    tag: 'PAQUETE 04',
     serviceId: 'ritual-aureo-completo',
-    title: 'Ritual Aureo VIP',
-    subtitle: 'La experiencia total: corte, barba, vapor de ozono y exfoliación facial.',
+    title: 'Experiencia Aureo VIP',
+    subtitle: 'La sesión total: corte, barba, vapor de ozono y exfoliación facial.',
     price: 55,
     duration: '90 min',
     image:
@@ -311,7 +311,7 @@ export const BARBERS: BarberItem[] = [
     experience: '9 años de experiencia',
     availability: '3 turnos hoy',
     nextSlot: '15:00',
-    bio: 'Maestro del ritual clásico a navaja libre, compresas herbales y recuperación dérmica para barbas densas.',
+    bio: 'Maestro del afeitado clásico a navaja libre, compresas herbales y recuperación dérmica para barbas densas.',
     tags: ['Navaja Libre', 'Toalla Caliente', 'Vapor Ozono', 'Barba Larga'],
     image:
       'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
@@ -375,7 +375,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
   },
   {
     id: 'look-4',
-    title: 'Ritual de Navaja',
+    title: 'Afeitado a Navaja',
     styleTag: 'Toalla Caliente',
     caption: 'Vapor de eucalipto y aceites esenciales de bergamota y cedro.',
     barber: 'Julián Rossi',
@@ -409,7 +409,7 @@ export const REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
     author: 'Sebastián Alcázar',
-    service: 'Ritual Aureo Completo',
+    service: 'Experiencia Aureo VIP',
     rating: 5,
     quote:
       'No es solo un corte, es desconectar noventa minutos. El vapor de ozono y el nivel de detalle de Mateo están en otra liga.',
@@ -430,13 +430,13 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Perfilado a Navaja con Toalla Caliente',
     rating: 5,
     quote:
-      'El ambiente verde oscuro con iluminación cálida, la música y el afeitado de Julián hacen que cada visita sea un ritual.',
+      'El ambiente verde oscuro con iluminación cálida, la música y el afeitado de Julián hacen que cada visita sea una gran experiencia.',
     date: 'Hace 2 semanas',
   },
   {
     id: 'rev-4',
     author: 'Nicolás Ibarra',
-    service: 'Corte & Barba Ritual',
+    service: 'Corte & Barba Clásico',
     rating: 5,
     quote:
       'La puntualidad y la bebida de cortesía suman muchísimo. Sales renovado, sin prisas y con un perfilado impecable.',

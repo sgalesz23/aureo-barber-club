@@ -112,7 +112,7 @@ export function LiveBookingSection() {
           className="lg:col-span-5 lg:sticky lg:top-28"
         >
           <h2 className="font-serif text-3xl leading-[1.1] font-light tracking-[-0.02em] text-[#FAF8F5] sm:text-5xl">
-            Tu ritual y tu horario,{' '}
+            Tu corte y tu horario,{' '}
             <span className="italic font-normal text-[#E85D3F]">en una sola reserva</span>
           </h2>
 
@@ -219,7 +219,7 @@ export function LiveBookingSection() {
                 {/* 1. Service */}
                 <div>
                   <p className="mb-3 text-xs font-semibold tracking-[0.18em] text-[#F3E9D2] uppercase">
-                    1 · Elige tu ritual
+                    1 · Elige tu servicio
                   </p>
                   <div className="grid gap-2.5 sm:grid-cols-2">
                     {SERVICES.map((service) => {

@@ -9,7 +9,7 @@ const EXPLORE_LINKS = [
   { href: '#inicio', label: 'Inicio' },
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#barberos', label: 'Master Barbers' },
-  { href: '#paquetes', label: 'Rituales' },
+  { href: '#paquetes', label: 'Paquetes' },
   { href: '#servicios', label: 'Carta de Servicios' },
   { href: '#galeria', label: 'Galería Lookbook' },
   { href: '#reservar', label: 'Agenda en Vivo' },
@@ -26,7 +26,7 @@ export function Footer({ onOpenBooking, onOpenAdmin }: FooterProps) {
         {/* Top CTA Row matching Paulina Mar footer */}
         <div className="flex flex-col justify-between gap-6 border-b border-[#F3E9D2]/12 pb-14 lg:flex-row lg:items-center">
           <h2 className="font-serif text-3xl font-light text-[#FAF8F5] sm:text-5xl">
-            Tu próximo ritual en AUREO{' '}
+            Tu próximo corte en AUREO{' '}
             <span className="italic font-normal text-[#E85D3F]">te está esperando.</span>
           </h2>
 
