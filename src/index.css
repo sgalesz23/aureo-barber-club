@@ -1,14 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian: #05080E;
-  --color-panel: #0C121D;
-  --color-panel-elevated: #121B2B;
-  --color-cyan-pulse: #00E5FF;
-  --color-electric-blue: #3B82F6;
-  --color-plasma: #7C5CFF;
-  --color-ice: #F8FAFC;
-  --color-slate-muted: #94A3B8;
+  --color-obsidian: #070707;
+  --color-panel: #121214;
+  --color-panel-elevated: #1A1A1E;
+  --color-gold: #D4AF37;
+  --color-gold-light: #E8CA68;
+  --color-white-pure: #FFFFFF;
+  --color-platinum: #A1A1AA;
 
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -25,16 +24,16 @@
 html {
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
-  background-color: #05080E;
-  color: #F8FAFC;
+  background-color: #070707;
+  color: #FFFFFF;
   font-family: var(--font-sans);
 }
 
 body {
-  background-color: #05080E;
-  color: #F8FAFC;
+  background-color: #070707;
+  color: #FFFFFF;
   overflow-x: hidden;
-  caret-color: #00E5FF;
+  caret-color: #D4AF37;
 }
 
 ::-webkit-scrollbar {
@@ -42,21 +41,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #05080E;
+  background: #070707;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E293B;
+  background: #27272A;
   border-radius: 9999px;
-  border: 2px solid #05080E;
+  border: 2px solid #070707;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #00E5FF;
+  background: #D4AF37;
 }
 
 :focus-visible {
-  outline: 2px solid #00E5FF;
+  outline: 2px solid #D4AF37;
   outline-offset: 3px;
 }
 
@@ -71,14 +70,14 @@ button,
   user-select: none;
 }
 
-/* Circular logo emblem tilt & halo */
+/* Circular logo emblem tilt & gold halo */
 .logo-disc {
   transition: transform 280ms var(--ease-out), box-shadow 280ms ease;
 }
 
 .logo-disc:hover {
   transform: rotate(-4deg) scale(1.06);
-  box-shadow: 0 0 32px rgba(0, 229, 255, 0.42);
+  box-shadow: 0 0 32px rgba(212, 175, 55, 0.42);
 }
 
 .zoom-img {
@@ -104,31 +103,23 @@ button,
   transform: scale(0.96);
 }
 
-/* Futuristic electric cyan primary CTA */
-.btn-cyber {
-  background: linear-gradient(135deg, #00E5FF 0%, #0EA5E9 55%, #2563EB 100%);
-  box-shadow: 0 12px 30px -8px rgba(0, 229, 255, 0.45);
+/* Luxury champagne gold primary CTA */
+.btn-gold {
+  background: linear-gradient(135deg, #E8CA68 0%, #D4AF37 55%, #B58E2A 100%);
+  box-shadow: 0 12px 30px -8px rgba(212, 175, 55, 0.42);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-cyber:hover {
-    box-shadow: 0 16px 38px -6px rgba(0, 229, 255, 0.65);
+  .btn-gold:hover {
+    box-shadow: 0 16px 38px -6px rgba(212, 175, 55, 0.62);
   }
 }
 
-/* Frosted tech glass panel */
+/* Frosted dark luxury glass panel */
 .glass-panel {
-  background: rgba(12, 18, 29, 0.78);
-  backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.11);
-}
-
-/* Subtle futuristic tech grid */
-.cyber-grid {
-  background-image:
-    linear-gradient(rgba(0, 229, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 229, 255, 0.035) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background: rgba(18, 18, 20, 0.82);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 @media (pointer: coarse) {

@@ -58,9 +58,9 @@ export function MonthlyCalendar({
   };
 
   return (
-    <div className="rounded-3xl border border-white/12 bg-[#05080E]/75 p-4 sm:p-5">
+    <div className="rounded-3xl border border-white/12 bg-[#070707]/85 p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between">
-        <h3 className="font-serif text-xl font-semibold text-[#F8FAFC] capitalize">
+        <h3 className="font-serif text-xl font-semibold text-[#FFFFFF] capitalize">
           {monthLabel}
         </h3>
 
@@ -70,7 +70,7 @@ export function MonthlyCalendar({
             onClick={goPrevMonth}
             disabled={!allowPast && isAtCurrentMonth}
             aria-label="Mes anterior"
-            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC] hover:border-[#00E5FF] disabled:cursor-not-allowed disabled:opacity-35"
+            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121214] text-[#FFFFFF] hover:border-[#D4AF37] disabled:cursor-not-allowed disabled:opacity-35"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -78,7 +78,7 @@ export function MonthlyCalendar({
             type="button"
             onClick={goNextMonth}
             aria-label="Mes siguiente"
-            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC] hover:border-[#00E5FF]"
+            className="btn-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121214] text-[#FFFFFF] hover:border-[#D4AF37]"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -89,7 +89,7 @@ export function MonthlyCalendar({
         {WEEKDAYS.map((day) => (
           <span
             key={day}
-            className="py-1 font-mono text-[10px] font-semibold tracking-wider text-[#94A3B8] uppercase"
+            className="py-1 font-mono text-[10px] font-semibold tracking-wider text-[#A1A1AA] uppercase"
           >
             {day}
           </span>
@@ -115,10 +115,10 @@ export function MonthlyCalendar({
               aria-label={`${cell.iso}, ${freeCount} bloques disponibles`}
               className={`group relative flex flex-col items-center justify-center rounded-2xl border py-2 text-center transition-all sm:py-2.5 ${
                 disabled
-                  ? 'cursor-not-allowed border-transparent bg-transparent text-[#94A3B8]/25'
+                  ? 'cursor-not-allowed border-transparent bg-transparent text-[#A1A1AA]/25'
                   : active
-                    ? 'btn-press cursor-pointer border-[#00E5FF] bg-[#00E5FF] text-[#05080E] shadow-[0_8px_22px_rgba(0,229,255,0.4)]'
-                    : 'btn-press cursor-pointer border-white/10 bg-[#0C121D]/80 text-[#F8FAFC] hover:border-[#00E5FF]/60'
+                    ? 'btn-press cursor-pointer border-[#D4AF37] bg-[#D4AF37] text-[#070707] shadow-[0_8px_22px_rgba(212,175,55,0.42)]'
+                    : 'btn-press cursor-pointer border-white/10 bg-[#121214]/90 text-[#FFFFFF] hover:border-[#D4AF37]/60'
               }`}
             >
               <span className="font-sans text-sm font-bold tabular-nums sm:text-base">
@@ -129,10 +129,10 @@ export function MonthlyCalendar({
                 <span
                   className={`mt-0.5 font-mono text-[9px] font-semibold tabular-nums ${
                     active
-                      ? 'text-[#05080E]'
+                      ? 'text-[#070707]'
                       : freeCount > 0
                         ? 'text-[#10B981]'
-                        : 'text-[#F43F5E]'
+                        : 'text-[#EF4444]'
                   }`}
                 >
                   {freeCount > 0 ? `${freeCount} lib` : 'Lleno'}
@@ -142,7 +142,7 @@ export function MonthlyCalendar({
               {cell.isToday && !active && (
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#00E5FF]"
+                  className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#D4AF37]"
                 />
               )}
             </button>

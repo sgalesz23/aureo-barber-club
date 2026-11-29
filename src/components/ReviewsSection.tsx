@@ -16,29 +16,29 @@ export function ReviewsSection() {
   return (
     <section
       id="resenas"
-      className="relative z-10 border-t border-white/10 bg-[#080D16]/85 px-4 py-24 sm:px-8 sm:py-32"
+      className="relative z-10 border-t border-white/10 bg-[#0B0B0D]/90 px-4 py-24 sm:px-8 sm:py-32"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#F8FAFC] sm:text-5xl">
-              Clientes en <span className="italic text-[#00E5FF]">El Viñedo</span>
+            <h2 className="font-serif text-3xl font-semibold tracking-[-0.02em] text-[#FFFFFF] sm:text-5xl">
+              Clientes en <span className="italic text-[#D4AF37]">El Viñedo</span>
             </h2>
           </div>
 
           <div className="flex items-center gap-4">
-            <span className="font-serif text-5xl font-bold text-[#F8FAFC] tabular-nums">4.9</span>
+            <span className="font-serif text-5xl font-bold text-[#FFFFFF] tabular-nums">4.9</span>
             <div>
               <div className="flex items-center gap-1" aria-label="4.9 de 5 estrellas">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-4 w-4 fill-[#00E5FF] text-[#00E5FF]"
+                    className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]"
                     aria-hidden="true"
                   />
                 ))}
               </div>
-              <p className="mt-1 text-xs font-medium text-[#94A3B8]">de 5 estrellas en Valencia</p>
+              <p className="mt-1 text-xs font-medium text-[#A1A1AA]">de 5 estrellas en Valencia</p>
             </div>
           </div>
         </div>
@@ -51,16 +51,16 @@ export function ReviewsSection() {
                 key={review.id}
                 className={`flex flex-col justify-between rounded-[2rem] border p-7 transition-transform duration-300 hover:-translate-y-1 ${
                   isAlt
-                    ? 'border-[#00E5FF]/25 bg-[#05080E] text-[#F8FAFC]'
-                    : 'border-white/12 bg-[#0C121D]/90 text-[#F8FAFC]'
+                    ? 'border-[#D4AF37]/30 bg-[#070707] text-[#FFFFFF]'
+                    : 'border-white/12 bg-[#121214] text-[#FFFFFF]'
                 }`}
               >
                 <div>
                   <div
                     className={`flex h-11 w-11 items-center justify-center rounded-2xl ${
                       isAlt
-                        ? 'bg-[#00E5FF]/15 text-[#00E5FF]'
-                        : 'bg-[#7C5CFF]/20 text-[#C4B5FD]'
+                        ? 'bg-[#D4AF37]/15 text-[#D4AF37]'
+                        : 'bg-white/10 text-[#FFFFFF]'
                     }`}
                   >
                     <Quote className="h-5 w-5" aria-hidden="true" />
@@ -70,31 +70,30 @@ export function ReviewsSection() {
                     {Array.from({ length: review.rating }).map((_, s) => (
                       <Star
                         key={s}
-                        className="h-3.5 w-3.5 fill-[#00E5FF] text-[#00E5FF]"
+                        className="h-3.5 w-3.5 fill-[#D4AF37] text-[#D4AF37]"
                         aria-hidden="true"
                       />
                     ))}
                   </div>
 
-                  <p className="mt-4 text-sm leading-relaxed text-[#CBD5E1]">
+                  <p className="mt-4 text-sm leading-relaxed text-[#E4E4E7]">
                     &ldquo;{review.quote}&rdquo;
                   </p>
                 </div>
 
                 <div className="mt-6 border-t border-white/10 pt-4">
-                  <p className="font-serif text-lg font-semibold text-[#F8FAFC]">{review.author}</p>
-                  <p className="mt-0.5 text-xs text-[#00E5FF]">{review.service}</p>
+                  <p className="font-serif text-lg font-semibold text-[#FFFFFF]">{review.author}</p>
+                  <p className="mt-0.5 text-xs text-[#D4AF37]">{review.service}</p>
                 </div>
               </article>
             );
           })}
         </div>
 
-        {/* Draggable Mobile / Tablet Carousel */}
         <div className="mt-10 lg:hidden">
-          <div className="mb-3 flex items-center justify-between text-xs text-[#94A3B8]">
+          <div className="mb-3 flex items-center justify-between text-xs text-[#A1A1AA]">
             <span className="inline-flex items-center gap-1.5">
-              <MoveHorizontal className="h-3.5 w-3.5 text-[#00E5FF]" aria-hidden="true" />
+              <MoveHorizontal className="h-3.5 w-3.5 text-[#D4AF37]" aria-hidden="true" />
               Desliza para leer más reseñas
             </span>
             <span className="font-mono tabular-nums">
@@ -131,23 +130,23 @@ export function ReviewsSection() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -18 }}
                 transition={{ duration: 0.24, ease: EASE_OUT }}
-                className="cursor-grab rounded-[2rem] border border-white/15 bg-[#0C121D] p-6 active:cursor-grabbing"
+                className="cursor-grab rounded-[2rem] border border-white/15 bg-[#121214] p-6 active:cursor-grabbing"
               >
                 <div className="flex items-center gap-1">
                   {Array.from({ length: REVIEWS[activeIdx].rating }).map((_, s) => (
                     <Star
                       key={s}
-                      className="h-4 w-4 fill-[#00E5FF] text-[#00E5FF]"
+                      className="h-4 w-4 fill-[#D4AF37] text-[#D4AF37]"
                       aria-hidden="true"
                     />
                   ))}
                 </div>
-                <p className="mt-4 font-serif text-xl leading-relaxed text-[#F8FAFC]">
+                <p className="mt-4 font-serif text-xl leading-relaxed text-[#FFFFFF]">
                   &ldquo;{REVIEWS[activeIdx].quote}&rdquo;
                 </p>
                 <div className="mt-5 flex items-center justify-between border-t border-white/10 pt-4 text-xs">
-                  <span className="font-semibold text-[#F8FAFC]">{REVIEWS[activeIdx].author}</span>
-                  <span className="text-[#00E5FF]">{REVIEWS[activeIdx].service}</span>
+                  <span className="font-semibold text-[#FFFFFF]">{REVIEWS[activeIdx].author}</span>
+                  <span className="text-[#D4AF37]">{REVIEWS[activeIdx].service}</span>
                 </div>
               </motion.article>
             </AnimatePresence>
@@ -158,7 +157,7 @@ export function ReviewsSection() {
               type="button"
               onClick={() => goReview(activeIdx - 1)}
               aria-label="Reseña anterior"
-              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC]"
+              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121214] text-[#FFFFFF]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -166,7 +165,7 @@ export function ReviewsSection() {
               type="button"
               onClick={() => goReview(activeIdx + 1)}
               aria-label="Siguiente reseña"
-              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#0C121D] text-[#F8FAFC]"
+              className="btn-press inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-[#121214] text-[#FFFFFF]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>

@@ -62,9 +62,9 @@ interface BookingContextValue {
   resetDemoData: () => void;
 }
 
-const STORAGE_BOOKINGS = 'grstudios_bookings_v1';
-const STORAGE_SLOTS = 'grstudios_slots_v1';
-const STORAGE_BLOCKED = 'grstudios_blocked_v1';
+const STORAGE_BOOKINGS = 'grstudios_bookings_v2';
+const STORAGE_SLOTS = 'grstudios_slots_v2';
+const STORAGE_BLOCKED = 'grstudios_blocked_v2';
 
 function buildSeedBookings(): BookingRecord[] {
   const now = new Date();
@@ -111,24 +111,6 @@ function buildSeedBookings(): BookingRecord[] {
     },
     {
       id: 'seed-3',
-      code: 'GR-3056',
-      serviceId: SERVICES[3].id,
-      serviceName: SERVICES[3].name,
-      servicePrice: SERVICES[3].price,
-      serviceDuration: SERVICES[3].duration,
-      barberId: BARBERS[2].id,
-      barberName: BARBERS[2].name,
-      dateIso: today,
-      timeSlot: '18:30',
-      clientName: 'Rafael Herrera',
-      clientPhone: '+58 412-8837104',
-      clientEmail: 'rherrera@valencia.ve',
-      notes: 'Piel sensible, tónico frío sin alcohol.',
-      status: 'confirmada',
-      createdAt: new Date().toISOString(),
-    },
-    {
-      id: 'seed-4',
       code: 'GR-8840',
       serviceId: SERVICES[2].id,
       serviceName: SERVICES[2].name,
@@ -154,7 +136,7 @@ function buildSeedBlocked(): BlockedSlot[] {
     {
       id: 'blk-seed-1',
       dateIso: today,
-      barberId: BARBERS[2].id,
+      barberId: BARBERS[1].id,
       timeSlot: '14:00',
       reason: 'Pausa / Almuerzo',
     },

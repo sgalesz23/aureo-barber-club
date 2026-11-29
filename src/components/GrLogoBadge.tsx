@@ -11,14 +11,14 @@ const SIZE_MAP = {
 
 /**
  * Circular black emblem featuring the official GR Studios Barbería seal
- * with a clean double white border and luminous cyber halo on hover.
+ * with a clean double white border and subtle gold halo on hover.
  */
 export function GrLogoBadge({ size = 'sm', className = '' }: GrLogoBadgeProps) {
   return (
     <div
-      className={`logo-disc relative inline-flex shrink-0 items-center justify-center rounded-full bg-black p-[2px] ring-2 ring-white/90 shadow-[0_0_0_3px_rgba(0,0,0,0.95),0_0_0_4px_rgba(255,255,255,0.55),0_10px_28px_rgba(0,0,0,0.65)] ${SIZE_MAP[size]} ${className}`}
+      className={`logo-disc relative inline-flex shrink-0 items-center justify-center rounded-full bg-black p-[2px] ring-2 ring-white/95 shadow-[0_0_0_3px_rgba(0,0,0,0.95),0_0_0_4px_rgba(255,255,255,0.6),0_10px_28px_rgba(0,0,0,0.75)] ${SIZE_MAP[size]} ${className}`}
     >
-      <div className="h-full w-full overflow-hidden rounded-full border border-white/80 bg-black">
+      <div className="h-full w-full overflow-hidden rounded-full border border-white/85 bg-black">
         <img
           src="/gr-logo.png"
           alt="GR Studios Barbería — EST. 2026"

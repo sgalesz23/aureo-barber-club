@@ -42,7 +42,7 @@ export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BookingProvider>
-        <div className="relative min-h-screen bg-[#05080E] text-[#F8FAFC]">
+        <div className="relative min-h-screen bg-[#070707] text-[#FFFFFF]">
           <ScrollProgress />
           <AmbientMesh />
 

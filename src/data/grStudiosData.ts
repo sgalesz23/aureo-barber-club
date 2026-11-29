@@ -21,8 +21,6 @@ export interface BarberItem {
   experience: string;
   bio: string;
   tags: string[];
-  image: string;
-  gallery: string[];
 }
 
 export interface PackageItem {
@@ -34,7 +32,7 @@ export interface PackageItem {
   price: number;
   duration: string;
   image: string;
-  pills: { label: string; tone: 'cyan' | 'plasma' | 'emerald' }[];
+  pills: { label: string; tone: 'gold' | 'white' }[];
   details: {
     incluye: string[];
     preparacion: string[];
@@ -65,7 +63,7 @@ export const GR_BUSINESS = {
   brand: 'GR Studios Barbería',
   shortBrand: 'GR Studios',
   est: 'EST. 2026',
-  concept: 'Expert Barber • Precisión futurista y cultura urbana en El Viñedo.',
+  concept: 'Expert Barber • Maestría, elegancia y precisión de autor en El Viñedo.',
   handle: '@grstudiove',
   instagramUrl: 'https://instagram.com/grstudiove',
   phoneDisplay: '+58 424-4141382',
@@ -81,7 +79,7 @@ export const GR_BUSINESS = {
 
 export const MARQUEE_ITEMS = [
   'EXPERT BARBER',
-  'CULTURA URBANA',
+  'ESTILO DE AUTOR',
   'EL VIÑEDO · VALENCIA',
   'SKIN FADE DE PRECISIÓN',
   'TOALLA CALIENTE & OZONO',
@@ -91,8 +89,8 @@ export const MARQUEE_ITEMS = [
 export const AMENITIES = [
   {
     id: 'diagnostico',
-    title: 'Escaneo & Diagnóstico',
-    description: 'Analizamos fisonomía, remolinos y densidad antes del primer trazo.',
+    title: 'Asesoría Personalizada',
+    description: 'Analizamos fisonomía, remolinos y textura antes del primer corte.',
   },
   {
     id: 'toalla',
@@ -107,19 +105,19 @@ export const AMENITIES = [
   {
     id: 'bebida',
     title: 'Bebida de Cortesía',
-    description: 'Espresso, hidratación fría o bebida de cortesía mientras esperas.',
+    description: 'Espresso recién hecho o bebida fría durante tu atención en silla.',
   },
   {
     id: 'acabado',
-    title: 'Styling Urbano Pro',
-    description: 'Ceras mate, polvos de volumen y aceites botánicos de alto rendimiento.',
+    title: 'Acabado de Lujo',
+    description: 'Ceras mate, aceites esenciales y tónicos de primera línea.',
   },
 ];
 
 export const SERVICES: ServiceItem[] = [
   {
     id: 'corte-signature',
-    name: 'Corte Expert GR',
+    name: 'Corte Signature GR',
     category: 'cortes',
     categoryLabel: 'Cortes',
     price: 15,
@@ -127,7 +125,7 @@ export const SERVICES: ServiceItem[] = [
     badge: 'Más pedido',
     description:
       'Diagnóstico capilar, corte de precisión a tijera y máquina, lavado revitalizante y styling profesional.',
-    includes: ['Diagnóstico capilar', 'Lavado refrescante', 'Styling mate pro'],
+    includes: ['Diagnóstico capilar', 'Lavado refrescante', 'Styling profesional'],
   },
   {
     id: 'skin-fade',
@@ -137,19 +135,19 @@ export const SERVICES: ServiceItem[] = [
     price: 14,
     duration: '40 min',
     description:
-      'Degradado quirúrgico con shaver y navaja, transición limpia sin líneas y texturizado superior urbano.',
+      'Degradado limpio con shaver y navaja, transición impecable y texturizado superior.',
     includes: ['Degradado cero', 'Texturizado superior', 'Definición de contornos'],
   },
   {
     id: 'corte-barba-combo',
-    name: 'Corte & Barba Urban Lab',
+    name: 'Corte & Barba Clásico',
     category: 'cortes',
     categoryLabel: 'Cortes',
     price: 22,
     duration: '70 min',
     badge: 'Favorito GR',
     description:
-      'Combo completo de corte personalizado + perfilado geométrico de barba con doble toalla caliente.',
+      'Combinación insignia de corte a medida y perfilado geométrico de barba con doble toalla caliente.',
     includes: ['Corte completo', 'Toalla caliente aromática', 'Bálsamo hidratante'],
   },
   {
@@ -160,7 +158,7 @@ export const SERVICES: ServiceItem[] = [
     price: 10,
     duration: '30 min',
     description:
-      'Perfilado clásico a navaja libre con compresa tibia, espuma densa y tónico calmante post-afeitado.',
+      'Perfilado clásico a navaja libre con compresa tibia, espuma densa y tónico calmante.',
     includes: ['Compresa tibia', 'Espuma artesanal', 'Tónico refrescante'],
   },
   {
@@ -176,14 +174,14 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     id: 'experiencia-gr-vip',
-    name: 'Experiencia GR VIP Nocturna',
+    name: 'Experiencia GR VIP',
     category: 'vip',
     categoryLabel: 'Experiencias VIP',
     price: 35,
     duration: '90 min',
     badge: 'VIP Total',
     description:
-      'Corte Expert, barba completa, limpieza facial con vapor de ozono, mascarilla negra y bebida de cortesía.',
+      'Corte Signature, barba completa, limpieza facial con vapor de ozono, mascarilla negra y bebida de cortesía.',
     includes: ['Corte + Barba integral', 'Vapor de ozono & mascarilla', 'Bebida de cortesía'],
   },
 ];
@@ -198,32 +196,32 @@ export const SERVICE_TABS: { id: 'todos' | ServiceCategory; label: string }[] = 
 export const PACKAGES: PackageItem[] = [
   {
     id: 'pkg-1',
-    tag: 'MODO 01',
+    tag: 'PAQUETE 01',
     serviceId: 'corte-signature',
-    title: 'Corte Expert GR',
-    subtitle: 'Corte de autor moderno con lavado y acabado mate de larga duración.',
+    title: 'Corte Signature GR',
+    subtitle: 'Sastrería capilar clásica y moderna con lavado y acabado de larga duración.',
     price: 15,
     duration: '45 min',
     image:
       'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
     pills: [
-      { label: '45 minutos', tone: 'cyan' },
-      { label: 'Más pedido', tone: 'plasma' },
+      { label: '45 minutos', tone: 'white' },
+      { label: 'Más pedido', tone: 'gold' },
     ],
     details: {
       incluye: [
         'Asesoría según tipo de rostro y textura',
         'Corte completo a tijera y máquina de alta precisión',
         'Lavado refrescante y secado estructurado',
-        'Acabado con cera mate o polvo texturizante',
+        'Acabado con cera mate o pomada profesional',
       ],
       preparacion: ['Disponible todos los días de 9:00 a.m. a 12:00 a.m.'],
-      idealPara: 'Quienes buscan un corte limpio, actual y fácil de peinar cada día.',
+      idealPara: 'Quienes buscan un corte limpio, elegante y fácil de mantener.',
     },
   },
   {
     id: 'pkg-2',
-    tag: 'MODO 02',
+    tag: 'PAQUETE 02',
     serviceId: 'skin-fade',
     title: 'Skin Fade 0.0',
     subtitle: 'Degradado de alto contraste, taper o mid fade con navaja milimétrica.',
@@ -232,62 +230,62 @@ export const PACKAGES: PackageItem[] = [
     image:
       'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
     pills: [
-      { label: '40 minutos', tone: 'cyan' },
-      { label: 'Alta precisión', tone: 'emerald' },
+      { label: '40 minutos', tone: 'white' },
+      { label: 'Alta precisión', tone: 'gold' },
     ],
     details: {
       incluye: [
         'Low, Mid o High Skin Fade con shaver profesional',
         'Texturizado de zona superior a tijera',
         'Marcado nítido de frente, patillas y nuca',
-        'Polvo de volumen para acabado urbano',
+        'Polvo de volumen para acabado impecable',
       ],
       preparacion: ['Recomendado retocar cada 10–14 días'],
-      idealPara: 'Crops modernos, tapers limpios y estilos urbanos definidos.',
+      idealPara: 'Crops modernos, tapers limpios y estilos definidos.',
     },
   },
   {
     id: 'pkg-3',
-    tag: 'MODO 03',
+    tag: 'PAQUETE 03',
     serviceId: 'corte-barba-combo',
-    title: 'Corte & Barba Lab',
-    subtitle: 'La dupla insignia de GR Studios con toalla caliente y perfilado geométrico.',
+    title: 'Corte & Barba Clásico',
+    subtitle: 'La dupla insignia de GR Studios con toalla caliente y perfilado a navaja.',
     price: 22,
     duration: '70 min',
     image:
       'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
     pills: [
-      { label: '70 minutos', tone: 'cyan' },
-      { label: 'Favorito GR', tone: 'plasma' },
+      { label: '70 minutos', tone: 'white' },
+      { label: 'Favorito GR', tone: 'gold' },
     ],
     details: {
       incluye: [
-        'Corte Expert GR o Skin Fade completo',
+        'Corte Signature GR o Skin Fade completo',
         'Diseño y simetría de barba a navaja',
         'Doble toalla caliente aromática',
         'Aceite hidratante y bálsamo suavizante',
       ],
       preparacion: ['Bebida de cortesía incluida durante la sesión'],
-      idealPara: 'Salir listo para el trabajo, eventos o salida nocturna en Valencia.',
+      idealPara: 'Lucir impecable para el trabajo, eventos o salidas en Valencia.',
     },
   },
   {
     id: 'pkg-4',
-    tag: 'MODO 04',
+    tag: 'PAQUETE 04',
     serviceId: 'experiencia-gr-vip',
     title: 'Experiencia GR VIP',
-    subtitle: 'Sesión integral hasta medianoche con vapor de ozono y mascarilla facial.',
+    subtitle: 'Sesión integral con vapor de ozono, mascarilla facial y atención total.',
     price: 35,
     duration: '90 min',
     image:
       'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85',
     pills: [
-      { label: '90 minutos', tone: 'cyan' },
-      { label: 'VIP Total', tone: 'plasma' },
+      { label: '90 minutos', tone: 'white' },
+      { label: 'VIP Total', tone: 'gold' },
     ],
     details: {
       incluye: [
-        'Corte Expert + diseño completo de barba',
+        'Corte Signature + diseño completo de barba',
         'Vapor de ozono y exfoliación facial profunda',
         'Mascarilla purificante black mask',
         'Masaje relajante y bebida de cortesía',
@@ -300,65 +298,34 @@ export const PACKAGES: PackageItem[] = [
 
 export const BARBERS: BarberItem[] = [
   {
-    id: 'gabriel-rojas',
-    name: 'Gabriel Rojas',
+    id: 'ramon-garcia',
+    name: 'Ramon García',
     role: 'Founder & Expert Barber',
     badgeLabel: 'FOUNDER · EXPERT',
-    specialty: 'Dirección creativa, cortes urbanos y fades de alto nivel',
+    specialty: 'Cortes clásicos de autor, fades limpios y asesoría de imagen',
     experience: 'Especialista Principal',
-    bio: 'Al frente de GR Studios Barbería en El Viñedo, combina precisión milimétrica con visión urbana contemporánea.',
-    tags: ['Expert Cut', 'Skin Fade', 'Asesoría', 'VIP Lab'],
-    image:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
-    gallery: [
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85',
-    ],
+    bio: 'Al frente de GR Studios Barbería en El Viñedo, combina precisión artesanal, detalle y elegancia en cada silla.',
+    tags: ['Corte Signature', 'Skin Fade', 'Asesoría', 'Experiencia VIP'],
   },
   {
-    id: 'santiago-leon',
-    name: 'Santiago León',
-    role: 'Master Fade & Texturas',
-    badgeLabel: 'SKIN FADE · 0.0',
-    specialty: 'Skin fades limpios, tapers, crops texturizados y diseño',
-    experience: 'Especialista en Degradados',
-    bio: 'Precisión quirúrgica en transiciones suaves, volúmenes modernos y contornos nítidos que duran semanas.',
-    tags: ['Taper Fade', 'Textured Crop', 'Shaver 0.0', 'Diseño'],
-    image:
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85',
-    gallery: [
-      'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=900&q=85',
-    ],
-  },
-  {
-    id: 'diego-navarro',
-    name: 'Diego Navarro',
-    role: 'Especialista en Barba & Navaja',
-    badgeLabel: 'NAVAJA · OZONO',
-    specialty: 'Afeitado tradicional, vapor de ozono y perfilado de barba',
-    experience: 'Maestro de Navaja & Cuidado Facial',
-    bio: 'Experto en toalla caliente, simetría facial y cuidado de piel para quienes exigen un acabado impecable.',
-    tags: ['Navaja Libre', 'Vapor Ozono', 'Barba Pro', 'Clásicos'],
-    image:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
-    gallery: [
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
-      'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=900&q=85',
-    ],
+    id: 'barbero-2',
+    name: 'Barbero 2',
+    role: 'Expert Barber',
+    badgeLabel: 'EXPERT BARBER',
+    specialty: 'Degradados de precisión, perfilado a navaja y cuidado de barba',
+    experience: 'Especialista en Fades & Barba',
+    bio: 'Atención dedicada en degradados modernos, simetría facial y acabado con toalla caliente hasta la medianoche.',
+    tags: ['Skin Fade', 'Navaja Libre', 'Toalla Caliente', 'Barba Pro'],
   },
 ];
 
 export const LOOKBOOK_ITEMS: LookbookItem[] = [
   {
     id: 'look-1',
-    title: 'Corte Expert GR',
-    styleTag: 'Precisión Urbana',
-    caption: 'Estructura limpia a tijera y acabado mate de alto impacto.',
-    barber: 'Gabriel Rojas',
+    title: 'Corte Signature GR',
+    styleTag: 'Precisión Clásica',
+    caption: 'Estructura limpia a tijera y acabado elegante.',
+    barber: 'Ramon García',
     image:
       'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=85',
     span: 'large',
@@ -368,16 +335,16 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     title: 'Skin Fade 0.0',
     styleTag: 'Degradado Pro',
     caption: 'Transición milimétrica sin líneas visibles.',
-    barber: 'Santiago León',
+    barber: 'Barbero 2',
     image:
       'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85',
     span: 'tall',
   },
   {
     id: 'look-3',
-    title: 'Instrumental Pro',
-    styleTag: 'GR Lab',
-    caption: 'Herramientas calibradas para cada trazo.',
+    title: 'Herramientas de Autor',
+    styleTag: 'GR Studios',
+    caption: 'Instrumental calibrado para cada trazo.',
     barber: 'GR Studios',
     image:
       'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=900&q=85',
@@ -388,14 +355,14 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     title: 'Perfilado & Ozono',
     styleTag: 'Toalla Caliente',
     caption: 'Navaja libre, vapor y recuperación facial.',
-    barber: 'Diego Navarro',
+    barber: 'Barbero 2',
     image:
       'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85',
     span: 'square',
   },
   {
     id: 'look-5',
-    title: 'Estudio El Viñedo',
+    title: 'Salón El Viñedo',
     styleTag: 'C.C. Caissa',
     caption: 'Abiertos todos los días hasta la medianoche.',
     barber: 'Av. 106, Valencia',
@@ -407,7 +374,7 @@ export const LOOKBOOK_ITEMS: LookbookItem[] = [
     id: 'look-6',
     title: 'Sesiones Nocturnas',
     styleTag: 'Hasta 12:00 AM',
-    caption: 'Atmósfera futurista y cero apuros a cualquier hora.',
+    caption: 'Ambiente exclusivo y cero apuros a cualquier hora.',
     barber: '@grstudiove',
     image:
       'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=85',
@@ -419,10 +386,10 @@ export const REVIEWS: ReviewItem[] = [
   {
     id: 'rev-1',
     author: 'Carlos Mendoza',
-    service: 'Experiencia GR VIP Nocturna',
+    service: 'Experiencia GR VIP',
     rating: 5,
     quote:
-      'Poder venir a las 10 de la noche en El Viñedo y recibir esa calidad de corte con vapor de ozono es otro nivel. El mejor estudio de Valencia.',
+      'Venir a las 10 de la noche en El Viñedo y recibir este nivel de atención con vapor de ozono es otro nivel. Excelente estudio en Valencia.',
     date: 'Hace 2 días',
   },
   {
@@ -431,7 +398,7 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Skin Fade / Degradado 0.0',
     rating: 5,
     quote:
-      'Santiago clavó el fade exacto a la primera. Cero filas gracias al calendario online y un ambiente brutal.',
+      'El degradado quedó exacto a la primera. Cero filas gracias al calendario web y un ambiente de lujo.',
     date: 'Hace 5 días',
   },
   {
@@ -440,21 +407,20 @@ export const REVIEWS: ReviewItem[] = [
     service: 'Afeitado & Perfilado a Navaja',
     rating: 5,
     quote:
-      'Fácil de ubicar en el C.C. Caissa, al lado de La Victoriana. La atención de Diego con toalla caliente es impecable.',
+      'Súper fácil de llegar en el C.C. Caissa, al lado de La Victoriana. La atención con toalla caliente es impecable.',
     date: 'Hace 1 semana',
   },
   {
     id: 'rev-4',
     author: 'Luis Miguel Páez',
-    service: 'Corte & Barba Urban Lab',
+    service: 'Corte & Barba Clásico',
     rating: 5,
     quote:
-      'La vibra futurista, la música y el nivel de detalle de Gabriel hacen que valga cada minuto. 100% recomendados.',
+      'La atención de Ramon García y el nivel de detalle en cada corte hacen que valga totalmente la pena.',
     date: 'Hace 2 semanas',
   },
 ];
 
-// Schedule covering 9:00 AM to 12:00 AM (Midnight)
 export const TIME_SLOTS = [
   '09:00',
   '10:30',
